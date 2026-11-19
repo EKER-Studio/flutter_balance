@@ -52,10 +52,11 @@ Dart, JSDoc for TypeScript, etc.):
 
 ## UI & Logging Hygiene
 - Never hardcode raw color values (`Color(0xFF...)`, `Colors.*`) directly in UI/presentation code — use the
-  project's centralized/semantic color token system. Its name and location are documented in
-  `agents_project.md`.
-- Never use `print` / `debugPrint` for logging — use the project's structured logger, if one exists. Its API
-  is documented in `agents_project.md`.
+  project's centralized/semantic color token system (documented in `agents_project.md`, if present) or fall
+  back to `Theme.of(context).colorScheme` / `Theme.of(context).textTheme` when no custom token system exists.
+- Never use `print` / `debugPrint` for logging — use the project's structured logger if one exists (see
+  `agents_project.md` or existing `lib/` utilities); otherwise use `dart:developer` `log()` guarded as
+  appropriate for the project.
 
 ## Code Quality
 - Use `const` constructors and widgets wherever the value is compile-time constant — avoids unnecessary
@@ -71,7 +72,7 @@ sockets, etc.), or any other disposable resource complete, verify that every suc
 the relevant teardown path — `dispose()`, `close()`, `onDispose()`, or whichever hook the state-management
 layer in use provides. Exactly which resource types apply in a given project (BLE connections, DB watch
 streams, background services, event buses, ...) and where precisely they're torn down is documented
-per-project in `agents_project.md`.
+per-project in `agents_project.md` when present, or follows the active framework's standard lifecycle.
 
 ## Progress Tracking for Multi-Step Tasks
 Built-in task/todo widgets some tools provide (e.g. opencode's Todo list) are convenience UI, not a reliable
@@ -93,8 +94,8 @@ inconvenient or slow:
 4. **Format** — `dart format lib test` (scope limited to `lib` and `test`; this auto-formats in place
    rather than just checking).
 5. **Static analysis** — `flutter analyze`.
-6. **State-management-specific lints** — `dart run custom_lint` (if configured — this is separate from
-   `flutter analyze` and is NOT covered by it).
+6. **State-management-specific lints** — `dart run custom_lint` (only if `custom_lint` is configured in
+   `pubspec.yaml`; newer analyzer plugins such as `riverpod_lint` 3.x run through `flutter analyze` instead).
 7. **Tests** — `flutter test` (exclude golden tests by default unless the project says otherwise).
 
 A task is not complete until every applicable step is green with zero errors and zero failing tests, AND the
