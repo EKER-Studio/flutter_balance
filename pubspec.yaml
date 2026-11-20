@@ -14,7 +14,8 @@ dependencies:
   flutter_localizations:
     sdk: flutter
 
-  flutter_bloc: ^9.1.1
+  bloc: ^9.2.2
+  flutter_bloc: ^9.1.2
   equatable: ^3.0.0
   hydrated_bloc: ^11.0.0
   isar_community: ^3.3.2
@@ -44,7 +45,7 @@ dependencies:
   health: ^13.3.2
   url_launcher: ^6.3.2
   path: ^1.9.1
-  bloc_concurrency: ^0.3.0
+  bloc_concurrency: ^0.3.1
   get_it: ^9.3.0
   injectable: ^3.0.0
   firebase_core: ^5.1.0
