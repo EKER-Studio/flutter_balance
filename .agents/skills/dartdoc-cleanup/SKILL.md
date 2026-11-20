@@ -1,10 +1,10 @@
 ---
 name: dartdoc-cleanup
 description: >
-  Audyt i porządkowanie komentarzy oraz dokumentacji DartDoc w kodzie Flutter/Dart.
-  Usuwa zbędne i oczywiste komentarze, tłumaczy polskie komentarze/DartDoc na angielski,
-  zachowuje wartościową dokumentację architektoniczną.
-  Używaj ZAWSZE, gdy użytkownik mówi: "uporządkuj komentarze", "wyczyść komentarze",
+  Flutter/Dart comment and DartDoc audit and cleanup.
+  Removes redundant or obvious comments, translates Polish comments/DartDoc to English,
+  and preserves valuable architectural documentation.
+  Always use when the user says: "uporządkuj komentarze", "wyczyść komentarze",
   "przetłumacz komentarze na angielski", "sprawdź dartdoc", "dartdoc cleanup", "clean comments".
 ---
 
@@ -136,7 +136,7 @@ folder and keep only the unprocessed tail plus a one-line pointer in `log.md`.
    - Append one line to the log.
    - Continue to the next file without committing.
 5. After the whole project is processed, run the complete verification pipeline from
-   `agents_project.md`. Report any new errors or warnings introduced by the changes.
+   `agents_project.md` (or `AGENTS.md` if `agents_project.md` is absent). Report any new errors or warnings introduced by the changes.
 6. Print the final summary. Don't delete `.audit-comments/` automatically — leave it
    for manual review of the `notes:` entries.
 
