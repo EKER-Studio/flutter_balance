@@ -16,22 +16,22 @@ jobs:
 
     steps:
       - name: Checkout repository
-        uses: actions/checkout@v4
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
 
       - name: Install Java 17
-        uses: actions/setup-java@v5
+        uses: actions/setup-java@b6effb05e454b25005698d916606bdc6ffcbf961 # v5
         with:
           distribution: 'temurin'
           java-version: '17'
 
       - name: Setup Flutter
-        uses: subosito/flutter-action@v2
+        uses: subosito/flutter-action@1a449444c387b1966244ae4d4f8c696479add0b2 # v2
         with:
           channel: 'stable'
           flutter-version-file: .fvmrc
 
       - name: Cache Flutter dependencies
-        uses: actions/cache@v4
+        uses: actions/cache@0057852bfaa89a56745cba8c7296529d2fc39830 # v4
         with:
           path: ~/.pub-cache
           key: ${{ runner.os }}-pub-${{ hashFiles('**/pubspec.lock') }}
@@ -39,7 +39,7 @@ jobs:
             ${{ runner.os }}-pub-
 
       - name: Cache Gradle dependencies
-        uses: actions/cache@v4
+        uses: actions/cache@0057852bfaa89a56745cba8c7296529d2fc39830 # v4
         with:
           path: |
             ~/.gradle/caches
@@ -97,7 +97,7 @@ jobs:
 
       - name: Cache Isar core binary
         id: cache-isar
-        uses: actions/cache@v4
+        uses: actions/cache@0057852bfaa89a56745cba8c7296529d2fc39830 # v4
         with:
           path: libisar.so
           key: ${{ runner.os }}-isar-${{ hashFiles('**/pubspec.lock') }}
@@ -108,6 +108,11 @@ jobs:
           ISAR_VERSION=$(awk '/isar_community:/{flag=1; next} flag && /version:/{print $2; exit}' pubspec.lock | tr -d '"')
           echo "Using Isar version: $ISAR_VERSION"
           curl -fsSL "https://binaries.isar-community.dev/${ISAR_VERSION}/libisar_linux_x64.so" -o libisar.so
+
+      - name: Verify Isar core binary checksum
+        run: |
+          # Update this checksum when the locked Isar Community version changes.
+          echo "f28dd092cd322629efd58598581287eaf8687a8f9522cf9d12ceda2aa57b4fc0  libisar.so" | sha256sum --check
 
       - name: Generate localization files (i18n)
         run: flutter gen-l10n
@@ -121,48 +126,45 @@ jobs:
       - name: Static analysis
         run: flutter analyze
 
-      - name: Run unit and widget tests
-        run: flutter test --coverage --exclude-tags "golden,screenshot"
+      - name: Check architecture boundaries
+        run: bash scripts/check_boundaries.sh
+
+      - name: Run tests and enforce coverage threshold
+        run: bash scripts/coverage.sh
 
       - name: Build Android Debug APK
         run: flutter build apk --debug
 
-      - name: Generate Coverage Job Summary
-        if: always()
-        run: |
-          if [ -f "coverage/lcov.info" ]; then
-            sed -i.bak '/SF:.*\.g\.dart/,/end_of_record/d' coverage/lcov.info
-            sed -i.bak '/SF:.*app_localizations.*\.dart/,/end_of_record/d' coverage/lcov.info
-            rm -f coverage/lcov.info.bak
-
-            TOTAL_LF=$(grep '^LF:' coverage/lcov.info | awk -F: '{s+=$2} END {print s}')
-            TOTAL_LH=$(grep '^LH:' coverage/lcov.info | awk -F: '{s+=$2} END {print s}')
-
-            if [ -n "$TOTAL_LF" ] && [ "$TOTAL_LF" -gt 0 ]; then
-              PCT=$(awk "BEGIN {printf \"%.2f\", ($TOTAL_LH / $TOTAL_LF) * 100}")
-              echo "### 📊 Test Coverage Summary" >> $GITHUB_STEP_SUMMARY
-              echo "| Metric | Value |" >> $GITHUB_STEP_SUMMARY
-              echo "| :--- | :--- |" >> $GITHUB_STEP_SUMMARY
-              echo "| **Line Coverage** | \`$PCT%\` |" >> $GITHUB_STEP_SUMMARY
-              echo "| **Lines Hit / Total** | \`$TOTAL_LH\` / \`$TOTAL_LF\` |" >> $GITHUB_STEP_SUMMARY
-
-              # Ratchet: keep the gate within ~2pp of the current ~97% so new
-              # untested code fails CI instead of silently lowering coverage.
-              COVERAGE_MIN="${COVERAGE_MIN:-95}"
-              BELOW=$(awk "BEGIN {print ($PCT < $COVERAGE_MIN) ? 1 : 0}")
-              if [ "$BELOW" -eq 1 ]; then
-                echo "| **Status** | ❌ **FAIL** — below \`$COVERAGE_MIN%\` threshold |" >> $GITHUB_STEP_SUMMARY
-                echo "::error::Line coverage $PCT% is below the required $COVERAGE_MIN% threshold."
-                exit 1
-              fi
-              echo "| **Status** | ✅ PASS (≥ \`$COVERAGE_MIN%\`) |" >> $GITHUB_STEP_SUMMARY
-            fi
-          fi
-
       - name: Upload coverage artifact
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
         if: always()
         with:
           name: lcov-coverage-report
-          path: coverage/lcov.info
+          path: coverage/lcov.filtered.info
           retention-days: 14
+
+  golden-tests:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+
+      - name: Setup Flutter
+        uses: subosito/flutter-action@1a449444c387b1966244ae4d4f8c696479add0b2 # v2
+        with:
+          channel: 'stable'
+          flutter-version-file: .fvmrc
+
+      - name: Install dependencies
+        run: flutter pub get
+
+      - name: Generate localization files
+        run: flutter gen-l10n
+
+      - name: Run code generation
+        run: dart run build_runner build
+
+      - name: Run golden tests
+        run: flutter test --tags=golden

@@ -1,6 +1,8 @@
 import 'dart:convert';
 import 'dart:io';
 
+import 'package:flutter/foundation.dart'
+    show TargetPlatform, debugDefaultTargetPlatformOverride;
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:isar_community/isar.dart';
@@ -61,6 +63,57 @@ Future<bool> _guardIsarAvailable() async {
 
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
+
+  group('DatabaseModule backup exclusion', () {
+    const channel = MethodChannel('balance/backup_exclusion');
+    final messenger =
+        TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger;
+    TargetPlatform? originalPlatform;
+
+    setUp(() {
+      originalPlatform = debugDefaultTargetPlatformOverride;
+    });
+
+    tearDown(() {
+      debugDefaultTargetPlatformOverride = originalPlatform;
+      messenger.setMockMethodCallHandler(channel, null);
+    });
+
+    test('excludes the documents directory on iOS', () async {
+      debugDefaultTargetPlatformOverride = TargetPlatform.iOS;
+      MethodCall? receivedCall;
+      messenger.setMockMethodCallHandler(channel, (call) async {
+        receivedCall = call;
+        return null;
+      });
+
+      await DatabaseModule.excludeDocumentsFromBackup('/documents');
+
+      expect(receivedCall?.method, 'excludeDocumentsFromBackup');
+      expect(receivedCall?.arguments, '/documents');
+    });
+
+    test('does not invoke the platform channel on Android', () async {
+      debugDefaultTargetPlatformOverride = TargetPlatform.android;
+      messenger.setMockMethodCallHandler(channel, (call) async {
+        fail('The iOS backup channel must not be invoked on Android.');
+      });
+
+      await DatabaseModule.excludeDocumentsFromBackup('/documents');
+    });
+
+    test('propagates iOS backup exclusion failures', () async {
+      debugDefaultTargetPlatformOverride = TargetPlatform.iOS;
+      messenger.setMockMethodCallHandler(channel, (call) async {
+        throw PlatformException(code: 'backup_exclusion_failed');
+      });
+
+      await expectLater(
+        DatabaseModule.excludeDocumentsFromBackup('/documents'),
+        throwsA(isA<PlatformException>()),
+      );
+    });
+  });
 
   group('DatabaseModule', () {
     test('dbName is versioned correctly', () {
@@ -428,14 +481,19 @@ void main() {
   group('DatabaseModule initialize', () {
     late Directory tempDir;
     late PathProviderPlatform originalPathProvider;
+    late TargetPlatform? originalTargetPlatform;
     final openedInstances = <Isar>[];
     const secureStorageChannel = MethodChannel(
       'plugins.it_nomads.com/flutter_secure_storage',
     );
+    const backupExclusionChannel = MethodChannel('balance/backup_exclusion');
+    final messenger =
+        TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger;
 
     setUp(() async {
       tempDir = Directory.systemTemp.createTempSync('isar_init_');
       originalPathProvider = PathProviderPlatform.instance;
+      originalTargetPlatform = debugDefaultTargetPlatformOverride;
       PathProviderPlatform.instance = FakePathProviderPlatform(tempDir.path);
       final leftover = Isar.getInstance(DatabaseModule.dbName);
       if (leftover != null && leftover.isOpen) {
@@ -453,11 +511,32 @@ void main() {
       }
       openedInstances.clear();
       PathProviderPlatform.instance = originalPathProvider;
-      TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger
-          .setMockMethodCallHandler(secureStorageChannel, null);
+      debugDefaultTargetPlatformOverride = originalTargetPlatform;
+      messenger.setMockMethodCallHandler(secureStorageChannel, null);
+      messenger.setMockMethodCallHandler(backupExclusionChannel, null);
       if (tempDir.existsSync()) {
         tempDir.deleteSync(recursive: true);
       }
+    });
+
+    test('fails closed before opening Isar when iOS exclusion fails', () async {
+      debugDefaultTargetPlatformOverride = TargetPlatform.iOS;
+      var secureStorageAccessed = false;
+      messenger.setMockMethodCallHandler(secureStorageChannel, (call) async {
+        secureStorageAccessed = true;
+        return null;
+      });
+      messenger.setMockMethodCallHandler(backupExclusionChannel, (call) async {
+        throw PlatformException(code: 'backup_exclusion_failed');
+      });
+
+      await expectLater(
+        DatabaseModule.initialize(),
+        throwsA(isA<PlatformException>()),
+      );
+
+      expect(secureStorageAccessed, isFalse);
+      expect(Isar.getInstance(DatabaseModule.dbName), isNull);
     });
 
     test('returns the existing open instance instead of reopening', () async {

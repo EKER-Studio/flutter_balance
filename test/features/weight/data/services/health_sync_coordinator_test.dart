@@ -147,6 +147,25 @@ void main() {
       );
     });
 
+    test('stops processing when cancelled during the remote fetch', () async {
+      var cancelled = false;
+      when(
+        () => mockHealthService.fetchWeightHistory(
+          start: any(named: 'start'),
+          end: any(named: 'end'),
+        ),
+      ).thenAnswer((_) async {
+        cancelled = true;
+        return [WeightEntry(weightKg: 75, dateTime: DateTime(2026, 8, 24))];
+      });
+
+      final result = await coordinator.sync(isCancelled: () => cancelled);
+
+      expect(result, isNull);
+      verifyNever(() => mockRepository.syncRemoteEntries(any()));
+      verifyNever(() => mockRepository.getEntriesBetween(any(), any()));
+    });
+
     test('mirrorWrite invokes healthService.writeWeight', () async {
       when(
         () => mockHealthService.writeWeight(

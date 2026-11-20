@@ -43,7 +43,11 @@ class HealthSyncCoordinator {
   Future<HealthSyncResult?> sync({
     DateTime? startDate,
     DateTime? lastSyncTime,
+    bool Function()? isCancelled,
   }) async {
+    bool cancelled() => isCancelled?.call() ?? false;
+    if (cancelled()) return null;
+
     final now = DateTime.now();
     final end = now;
     final start =
@@ -55,12 +59,15 @@ class HealthSyncCoordinator {
       start: start,
       end: end,
     );
+    if (cancelled()) return null;
 
     if (remoteEntries.isNotEmpty) {
       await repository.syncRemoteEntries(remoteEntries);
+      if (cancelled()) return null;
     }
 
     final localEntries = await repository.getEntriesBetween(start, end);
+    if (cancelled()) return null;
 
     final missingRemoteEntries = localEntries.where((local) {
       final lUtc = local.dateTime.toUtc();
@@ -71,7 +78,12 @@ class HealthSyncCoordinator {
       });
     }).toList();
 
-    await Future.forEach(missingRemoteEntries, mirrorWrite);
+    for (final entry in missingRemoteEntries) {
+      if (cancelled()) return null;
+      await mirrorWrite(entry);
+    }
+
+    if (cancelled()) return null;
 
     return HealthSyncResult(
       syncTimestamp: DateTime.now().toUtc(),

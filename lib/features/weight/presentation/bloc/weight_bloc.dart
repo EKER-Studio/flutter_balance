@@ -114,6 +114,7 @@ class WeightBloc extends HydratedBloc<WeightEvent, WeightState> {
   /// keeping the last chart's data alive for the bloc's lifetime.
   @override
   Future<void> close() async {
+    _ctx.isClosing = true;
     _ctx.clearMemoCache();
     await super.close();
   }
@@ -221,6 +222,8 @@ class WeightBloc extends HydratedBloc<WeightEvent, WeightState> {
 /// `onData`/`onError` closures of the repository watch, where the state may
 /// have changed between emissions.
 class _WeightBlocContext {
+  bool isClosing = false;
+
   final WeightRepository repository;
   final HealthSyncSettings? healthSyncSettings;
   final HealthService healthService;

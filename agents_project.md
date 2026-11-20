@@ -28,6 +28,8 @@ Local-First, AI-Native boilerplate utilizing Clean Architecture under a Feature-
 - **State Management:** BLoC (`flutter_bloc`) strictly.
 - **Data Flow:** UI (`BlocBuilder`/`BlocListener`) → BLoC (`Bloc`) → Repository Interface (domain) →
   Repository Impl (data) → Local DB (`isar_community`).
+- `bash scripts/check_boundaries.sh` enforces the principal layer rules. Its explicit baseline allowlist
+  covers existing composition roots and platform adapters that currently import feature code.
 - **Reactivity:** Handled purely via Isar streams. BLoCs listen to Isar collections and emit states
   accordingly.
 - **Diagnostics & Telemetry:** `firebase_core`, `firebase_crashlytics`, `firebase_analytics`.
@@ -44,16 +46,29 @@ Local-First, AI-Native boilerplate utilizing Clean Architecture under a Feature-
 - Every `StreamSubscription` cancelled in `close()` or the corresponding BLoC's `onClose`.
 - Every `Timer` or `AnimationController` properly disposed.
 - All Isar dynamic query streams properly closed or managed via BLoC lifecycle.
+- Health synchronization checks cancellation between awaited operations and stops when its owning BLoC
+  closes; it cannot cancel a platform fetch already in progress.
+
+### Local Data Backup Policy
+- Android cloud backup and device transfer are disabled.
+- On iOS, the application documents directory is excluded from iCloud/iTunes backups before Isar opens.
+- Failure to apply the iOS exclusion aborts database initialization rather than opening the database.
 
 ### Mandatory Verification Pipeline (concrete commands)
-The canonical local script and CI run these seven configured phases:
+The canonical local script and CI run these eight configured phases:
 1. `flutter pub get` — resolve workspace dependencies
 2. `flutter gen-l10n` — regenerate localization classes
 3. `dart run build_runner build` — regenerate generated code
 4. `dart format lib test integration_test test_driver` — format Dart source and test directories
 5. `flutter analyze` — static analysis
-6. `flutter test --coverage --exclude-tags "golden,screenshot"` — tests with coverage, excluding tagged visual tests
-7. `flutter build apk --debug` — verify Android debug compilation
+6. `bash scripts/check_boundaries.sh` — enforce feature-layer import boundaries
+7. `bash scripts/coverage.sh` — run non-visual tests and require at least 95% filtered line coverage
+8. `flutter build apk --debug` — verify Android debug compilation
+
+Golden tests run separately in CI with `flutter test --tags=golden`. The encrypted persistence E2E test
+runs nightly on an Android emulator with `flutter test integration_test/encrypted_persistence_e2e_test.dart`.
+Release builds require all four signing secrets (`KEYSTORE_BASE64`, `KEYSTORE_PASSWORD`, `KEY_ALIAS`, and
+`KEY_PASSWORD`) before building.
 
 `dart run custom_lint` is not configured in this project. Exact commands are maintained in
 `scripts/before_push.sh` and `/.github/workflows/ci.yml`.

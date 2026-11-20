@@ -3,6 +3,7 @@ import 'dart:io';
 import 'dart:math';
 
 import 'package:flutter/foundation.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_secure_storage/flutter_secure_storage.dart';
 import 'package:isar_community/isar.dart';
 import 'package:balance/core/utils/crash_reporter.dart';
@@ -40,6 +41,9 @@ class DatabaseModule {
 
   static const String _encryptionKeyKey = 'isar_encryption_key';
   static const String _legacyEncryptionKeyFileName = 'balance_v1.key';
+  static const MethodChannel _backupExclusionChannel = MethodChannel(
+    'balance/backup_exclusion',
+  );
 
   static const FlutterSecureStorage _secureStorage = FlutterSecureStorage();
 
@@ -154,6 +158,7 @@ class DatabaseModule {
   /// - Graceful fallback & automatic DB backup/reset on schema corruption
   static Future<Isar> initialize() async {
     final dir = await getApplicationDocumentsDirectory();
+    await excludeDocumentsFromBackup(dir.path);
 
     // Reuse open instance if present (e.g. during re-init or hot restart)
     final existingInstance = Isar.getInstance(dbName);
@@ -201,6 +206,21 @@ class DatabaseModule {
         rethrow;
       }
     }
+  }
+
+  /// Excludes the application's documents directory from iOS device backups.
+  ///
+  /// The directory contains the encrypted database and recovery snapshots.
+  @visibleForTesting
+  static Future<void> excludeDocumentsFromBackup(String directoryPath) async {
+    if (defaultTargetPlatform != TargetPlatform.iOS) {
+      return;
+    }
+
+    await _backupExclusionChannel.invokeMethod<void>(
+      'excludeDocumentsFromBackup',
+      directoryPath,
+    );
   }
 
   /// Verifies database integrity upon application resumption from background state.

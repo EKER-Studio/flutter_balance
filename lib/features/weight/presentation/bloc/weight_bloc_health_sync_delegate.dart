@@ -23,8 +23,9 @@ class _HealthSyncDelegate {
       final result = await ctx.healthSyncCoordinator.sync(
         startDate: event.startDate,
         lastSyncTime: syncSettings.lastHealthSyncTimestamp,
+        isCancelled: () => ctx.isClosing,
       );
-      if (result != null) {
+      if (!ctx.isClosing && result != null) {
         AppAnalytics.logHealthSyncSuccess(
           remoteCount: result.remoteCount,
           pushedLocalCount: result.pushedLocalCount,
@@ -32,6 +33,7 @@ class _HealthSyncDelegate {
         syncSettings.updateLastHealthSyncTimestamp(result.syncTimestamp);
       }
     } catch (e, stack) {
+      if (ctx.isClosing) return;
       AppAnalytics.logHealthSyncFailed(e.runtimeType.toString());
       AppCrashReporter.recordError(
         e,

@@ -4,6 +4,21 @@ import 'package:balance/features/weight/data/models/weight_entry_model.dart';
 
 void main() {
   group('WeightEntryModel', () {
+    test('preserves the persisted Isar schema contract', () {
+      expect(WeightEntryModelSchema.id, 7313730065132991878);
+      expect(
+        {
+          for (final property in WeightEntryModelSchema.properties.entries)
+            property.key: property.value.id,
+        },
+        {'dateTime': 0, 'encryptedNote': 1, 'encryptedWeight': 2},
+      );
+      expect(
+        WeightEntryModelSchema.indexes['dateTime']?.id,
+        -138851979697481250,
+      );
+    });
+
     test('initializes with default autoIncrement id and empty weight', () {
       final model = WeightEntryModel();
 

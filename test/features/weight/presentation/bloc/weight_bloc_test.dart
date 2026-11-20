@@ -1521,6 +1521,41 @@ void main() {
         },
       );
 
+      test(
+        'stops health sync work when the bloc closes during a fetch',
+        () async {
+          final fetchStarted = Completer<void>();
+          final pendingFetch = Completer<List<WeightEntry>>();
+          when(
+            () => healthService.fetchWeightHistory(
+              start: any(named: 'start'),
+              end: any(named: 'end'),
+            ),
+          ).thenAnswer((_) {
+            fetchStarted.complete();
+            return pendingFetch.future;
+          });
+
+          final bloc = WeightBloc(
+            repository: repository,
+            appSettingsBloc: buildSettingsBloc(),
+            healthService: healthService,
+          );
+          bloc.add(const SyncHealthEntries());
+          await fetchStarted.future;
+
+          final closeFuture = bloc.close();
+          await Future<void>.delayed(Duration.zero);
+          pendingFetch.complete([
+            WeightEntry(weightKg: 75, dateTime: DateTime(2026, 8, 24)),
+          ]);
+          await closeFuture;
+
+          verifyNever(() => repository.syncRemoteEntries(any()));
+          verifyNever(() => repository.getEntriesBetween(any(), any()));
+        },
+      );
+
       blocTest<WeightBloc, WeightState>(
         'SyncHealthEntries uses the custom startDate window when provided',
         build: () {

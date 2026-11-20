@@ -82,14 +82,19 @@ flutter analyze
 log_success "Static analysis passed with zero warnings or errors."
 
 # ------------------------------------------------------------------------------
-log_step "6" "Running complete unit and widget test suites..."
+log_step "6" "Checking architecture boundaries..."
 # ------------------------------------------------------------------------------
-# Executes all automated tests inside the /test directory
-flutter test --coverage --exclude-tags "golden,screenshot"
-log_success "All automated unit and widget tests completed successfully."
+bash scripts/check_boundaries.sh
+log_success "Architecture boundary checks passed."
 
 # ------------------------------------------------------------------------------
-log_step "7" "Checking Android build integrity (Debug APK)..."
+log_step "7" "Running tests and enforcing the coverage threshold..."
+# ------------------------------------------------------------------------------
+bash scripts/coverage.sh
+log_success "All automated tests passed and coverage meets the threshold."
+
+# ------------------------------------------------------------------------------
+log_step "8" "Checking Android build integrity (Debug APK)..."
 # ------------------------------------------------------------------------------
 flutter build apk --debug || { echo "❌ [FAIL] Android build failed."; exit 1; }
 log_success "Android build completed successfully. Debug APK generated at build/app/outputs/flutter-apk/app-debug.apk."
