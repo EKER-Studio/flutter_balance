@@ -1,10 +1,10 @@
 ---
 name: i18n-audit
 description: >
-  Audyt i weryfikacja tłumaczeń, lokalizacji i tekstów w Flutterze (ARB + flutter gen-l10n).
-  Wykrywa zahardkodowane teksty w UI, brakujące klucze tłumaczeń w językach, nieużywane klucze ARB,
-  niezgodności parametrów i rejestrację w supportedLocales.
-  Używaj ZAWSZE, gdy użytkownik mówi: "brakujące klucze tłumaczeń", "sprawdź tłumaczenia",
+  Flutter translation, localization, and UI-text audit (ARB + flutter gen-l10n).
+  Detects hardcoded UI strings, missing translation keys per locale, unused ARB keys,
+  placeholder mismatches, and missing `supportedLocales` registration.
+  Always use when the user says: "brakujące klucze tłumaczeń", "sprawdź tłumaczenia",
   "sprawdź teksty", "przetłumacz teksty", "audyt i18n", "l10n", "hardcoded strings",
   "teksty w aplikacji", "sprawdź angielski/polski w UI".
 ---
@@ -67,11 +67,13 @@ it is dirty, and do not modify `.gitignore` or commit audit setup files unless t
 
 ## Round 0 — Configuration Recon
 
-1. Read `l10n.yaml`: establish `arb-dir`, `template-arb-file`, `output-class`.
-2. List every `app_<locale>.arb` file.
-3. Confirm the access pattern (e.g. `context.l10n.key`).
+1. Inspect `l10n.yaml` (if present) to establish `arb-dir`, `template-arb-file`, and `output-class`.
+   If `l10n.yaml` is absent, check `pubspec.yaml` and `lib/` for the project's localization tool
+   (e.g. `gen-l10n` defaults, `easy_localization`, `slang`) before proceeding.
+2. List every `*.arb` file in `arb-dir` (e.g. `app_<locale>.arb`, `intl_<locale>.arb`).
+3. Confirm the access pattern (e.g. `context.l10n.key`, `AppLocalizations.of(context)?.key`).
 4. Identify excluded paths: `*.g.dart`, `*.freezed.dart`, `l10n/generated`, `test/`, `build/`.
-5. Build chunk queue for Category A; extract full key list from `app_en.arb` for Category C.
+5. Build chunk queue for Category A; extract full key list from the template ARB file (`<template-arb-file>`) for Category C.
 6. Create `.audit-i18n/state.md` with config summary + empty checklists.
 
 ---
@@ -81,7 +83,7 @@ it is dirty, and do not modify `.gitignore` or commit audit setup files unless t
 - **Critical** — compile/runtime break or real user-visible gap (mismatched placeholders,
   locale in `supportedLocales` with no `.arb`, empty translation rendered in UI).
 - **High** — breaks i18n consistency (hardcoded UI string, missing key in target language).
-- **Medium** — technical debt, no immediate user impact (dead key, identical en/pl value).
+- **Medium** — technical debt, no immediate user impact (dead key, identical source/target locale value).
 - **Low** — cosmetic (inconsistent key ordering).
 
 ---
@@ -100,7 +102,7 @@ For each finding: file:line, snippet, proposed `lowerCamelCase` ARB key.
 
 ### B. Translation completeness
 
-For every `app_<locale>.arb` vs `app_en.arb`:
+For every locale `*.arb` vs `<template-arb-file>`:
 1. **Missing keys** → propose translation immediately (tag `needs-native-review: true`).
 2. **Empty values** → propose translation (tag `needs-native-review: true`).
 3. **Suspiciously identical values** → flag "needs manual review".
@@ -108,20 +110,20 @@ For every `app_<locale>.arb` vs `app_en.arb`:
 
 ### C. Unused keys (dead translations)
 
-Batch-search every key from `app_en.arb` in `lib/` (~25–30 keys per `rg` call).
+Batch-search every key from `<template-arb-file>` in `lib/` (~25–30 keys per `rg` call).
 Zero hits → candidate for removal. Don't auto-remove dynamically-built keys.
 Remove confirmed-dead keys from **all** `.arb` files simultaneously, including `@key` blocks.
 
 ### D. ARB structural consistency
 
 Report while doing A–C:
-- keys in a target file missing from `en` (orphan),
+- keys in a target file missing from `<template-arb-file>` (orphan),
 - duplicate keys within one file,
 - inconsistent ordering (optional suggestion).
 
 ### E. Locale registration (`supportedLocales`)
 
-Find `MaterialApp`/`MaterialApp.router` and compare:
+Find `MaterialApp`/`MaterialApp.router`/`CupertinoApp`/`CupertinoApp.router` and compare:
 1. `.arb` exists but not in `supportedLocales` → **High**.
 2. In `supportedLocales` but no `.arb` → **Critical**.
 3. `AppLocalizations.delegate` missing from `localizationsDelegates` → **Critical**.
@@ -137,7 +139,7 @@ fix placeholders. One chunk → verify → next chunk. Do not commit during per-
 follow `AGENTS.md` for the required verification pipeline and commit authorization.
 
 **Round 3 — Verify.** Re-run A, B, C, E heuristics from scratch and run the complete
-verification pipeline from `agents_project.md`. Repeat Round 2 for any remaining issues.
+verification pipeline from `agents_project.md` (or `AGENTS.md` if `agents_project.md` is absent). Repeat Round 2 for any remaining issues.
 
 ---
 
@@ -186,8 +188,8 @@ Critical: X | High: Y | Medium: Z | Low: W | Fixed: A | Remaining: B
 
 1. No text literals reach the UI outside of justified exceptions.
 2. Identical key set across every `.arb`, no empty values, no placeholder drift.
-3. Every key in `app_en.arb` has at least one confirmed usage in `lib/`.
+3. Every key in `<template-arb-file>` has at least one confirmed usage in `lib/`.
 4. `flutter gen-l10n` runs clean.
 5. `.arb` file set matches `supportedLocales` exactly; `AppLocalizations.delegate` is registered.
 6. Every "needs manual review" item explicitly resolved.
-7. The complete verification pipeline from `agents_project.md` passes.
+7. The complete verification pipeline from `agents_project.md` (or `AGENTS.md` if `agents_project.md` is absent) passes.
