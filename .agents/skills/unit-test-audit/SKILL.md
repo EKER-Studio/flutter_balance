@@ -1,9 +1,10 @@
 ---
 name: unit-test-audit
 description: >
-  Audytor i generator testów jednostkowych w Flutterze (Domain → Data → Presentation/BLoC).
-  Identyfikuje luki w pokryciu testami, analizuje jakość asercji, naprawia i dopisuje brakujące testy.
-  Używaj ZAWSZE, gdy użytkownik mówi: "audyt testów jednostkowych", "sprawdź testy",
+  Flutter unit-test auditor and generator across any project architecture (Clean Architecture,
+  MVVM, Feature-First, Layer-First) and state management (BLoC/Cubit, Riverpod, Provider).
+  Identifies coverage gaps, reviews assertion quality, and repairs or adds missing tests.
+  Always use when the user says: "audyt testów jednostkowych", "sprawdź testy",
   "pokrycie testami", "dopisz testy", "brakujące testy", "unit test audit", "test coverage",
   "przetestuj kod".
 ---
@@ -19,8 +20,9 @@ it is dirty, and do not modify `.gitignore` or commit audit setup files unless t
 
 ## 1. Purpose & Objective
 
-Audit unit test coverage layer by layer (Domain → Data → Presentation/BLoC), identify
-gaps in assertions or edge cases, and implement missing unit tests.
+Audit unit test coverage bottom-up across the project's actual architectural layers (e.g.
+Domain/Models → Data/Services/Repositories → Presentation/State Holders), identify gaps in
+assertions or edge cases, and implement missing unit tests.
 Execution proceeds in **rounds**: Inventory → Fix/Complete → Verify.
 
 **Do not start changing code until Round 1 is complete and reported.**
@@ -41,19 +43,20 @@ Execution proceeds in **rounds**: Inventory → Fix/Complete → Verify.
 ### 2.2 Progress folder
 All state lives in `.audit-test/progress.md`:
 - Current round number
-- Layer order (fixed: `domain → data → presentation`)
+- Detected layer order (bottom-up per project structure, e.g. `domain → data → presentation` or
+  `models/services → repositories → view_models`)
 - File table: `File | Layer | Status | Severity | Round | Notes`
 - **Resume pointer:** `Round <N> — <file path>`
 
-Split by layer (`domain.md`, `data.md`, `presentation.md`) if the table gets unwieldy —
-but `progress.md` must always be the first thing you read.
+Split by layer (e.g. `domain.md`, `data.md`, `presentation.md` or matching project layers) if the
+table gets unwieldy — but `progress.md` must always be the first thing you read.
 
 ### 2.3 Discovery pass — list, don't read
 
 Use `find` / `grep --include` to enumerate files by path only. Status: `⏳ pending audit`.
 This is distinct from `🚫 Missing test` — that only appears after actually checking.
 
-### 2.3 Per-step protocol
+### 2.4 Per-step protocol
 
 1. Read `progress.md`.
 2. Pick next item per layer order and resume pointer.
@@ -64,16 +67,16 @@ This is distinct from `🚫 Missing test` — that only appears after actually c
   pipeline and commit authorization after the complete change is verified.
 7. Update `progress.md` and move the resume pointer.
 
-### 2.4 Batch granularity
+### 2.5 Batch granularity
 
 Default: **one file at a time**. Reserve ≥40% context for reasoning and output.
 
-### 2.5 Test run output
+### 2.6 Test run output
 
 Single test file: read output directly.
 Multi-file run: redirect to log and filter:
 ```bash
-flutter test --exclude-tags golden
+flutter test --exclude-tags "golden,screenshot"
 grep -E "All tests passed|FAILED|Some tests failed" .audit-test/last_run.log
 ```
 
@@ -81,22 +84,32 @@ grep -E "All tests passed|FAILED|Some tests failed" .audit-test/last_run.log
 
 ## 3. Scope & Layer Priority
 
-1. **Domain** — use cases, business logic, entities with logic, value objects
-2. **Data** — repository implementations, data sources, mappers/DTO ↔ Entity
-3. **Presentation** — BLoC/Cubit states & events
+Adapt layers to the repository's detected structure (bottom-up):
 
-Skip: `*.g.dart`, `*.freezed.dart`, `*.gr.dart`, `main.dart`/bootstrap, thin wrappers.
+1. **Core / Domain / Models** — pure business logic, use cases (if used), entities/models with logic,
+   parsers, formatters, value objects
+2. **Data / Services / Repositories** — repository implementations, API/DB services, data sources,
+   mappers (DTO ↔ Entity, if used)
+3. **Presentation / State Holders** — BLoCs, Cubits, Riverpod notifiers/providers,
+   `ChangeNotifier`/ViewModels, controllers
+
+Skip: generated files (`*.g.dart`, `*.freezed.dart`, `*.gr.dart`, `*.mocks.dart`, generated ORM/DB
+files), `main.dart`/bootstrap, pure passive data structs without logic, thin UI wrappers.
 Out of scope unless requested: widget tests, integration tests, e2e tests.
 
 ---
 
-## 4. Stack Detection (auto-detect, never assume)
+## 4. Stack & Architecture Detection (auto-detect, never assume)
 
-Before starting, check `pubspec.yaml` and existing tests:
-- State management: BLoC / Cubit → use `blocTest` from `bloc_test`
-- Mocking library: check existing tests (mocktail / mockito); if no tests yet, propose `mocktail`
-- Whether `test/` mirrors `lib/` structure
-- Naming convention for test files and descriptions
+Before starting, check `agents_project.md` (if present), `pubspec.yaml`, `lib/`, and existing tests:
+- Architecture layout: Clean Architecture (`domain`/`data`/`presentation`), MVVM (`services`/`repositories`/`view_models`), Feature-First, or Layer-First.
+- State management: detect from `pubspec.yaml` (e.g. Riverpod, BLoC, Cubit, Provider); test
+  notifiers/providers via a `ProviderContainer` (for Riverpod), `blocTest` (for BLoC/Cubit), or
+  direct unit tests (for `ChangeNotifier`/ViewModels/controllers).
+- Test doubles: check whether existing tests use `mocktail`, `mockito`, or hand-written fakes/stubs;
+  follow the repository's convention (if none exists yet, propose `mocktail` or lightweight fakes).
+- Whether `test/` mirrors `lib/` structure.
+- Naming convention for test files and descriptions.
 
 ---
 
@@ -109,7 +122,7 @@ For each item, check:
 - Does it compile and pass?
 - Does it actually verify anything (not `expect(true, true)`)?
 - Does it cover: happy path, edge cases, errors/exceptions, boundary states?
-- Is it Arrange-Act-Assert with mocks fully isolated (no real I/O, no Isar, no network)?
+- Is it Arrange-Act-Assert with external I/O isolated (fakes/mocks; no unmocked network or platform calls)?
 - Does the test name describe **behavior**, not implementation?
 
 **Status values:** `✅ OK` / `⚠️ Incomplete` / `❌ Broken or failing` / `🚫 Missing test`
@@ -132,35 +145,42 @@ operator has explicitly authorized running straight through.
 
 ## 7. Testing Standards per Layer
 
-**Domain**
-- Pure unit tests, no Flutter SDK or Isar mocks.
-- Use cases: mock repositories via their interfaces; test every logic path,
-  early returns, validation, error mapping to Failures.
+**Domain / Core Logic / Models**
+- Pure unit tests; avoid Flutter widget pumps or real database/network I/O.
+- Entities/value objects/use cases (if present): isolate repository/service dependencies via fakes or
+  mocks; test every logic path, early returns, validation, and error/exception handling.
 
-**Data**
-- Repositories: mock data sources; test `IsarException` → domain `Failure` mapping,
-  cache/fallback logic.
-- Mappers: table-driven (parametrized) tests for DTO → Entity and back,
-  including nullable/optional fields.
+**Data / Services / Repositories**
+- Repositories and services: use fake or mocked data sources/HTTP clients; test caching/fallback
+  logic and error handling (mapping to domain `Failure` / `Result` or propagating typed exceptions,
+  matching the project's contract).
+- Mappers (if present): table-driven (parametrized) tests for DTO ↔ Entity conversion, including
+  nullable/optional fields.
 
-**Presentation (BLoC / Cubit)**
-- Use `blocTest`; assert emitted state sequence (`expect: () => [...]`).
-- Verify seed states and check event handlers.
-- Verify side effects (use case calls) with `verify()` on mocks.
+**Presentation (State Holders: BLoCs, Cubits, Notifiers, ViewModels)**
+- Test state holders via the stack's native harness (`ProviderContainer` for Riverpod, `blocTest`
+  for BLoC/Cubit, or direct unit instantiation for `ChangeNotifier`/ViewModels/controllers); assert
+  emitted states and transitions (`AsyncValue`, BLoC states, or `notifyListeners` behavior).
+- Verify initial/seed states, error/failure states, and public actions/events.
+- Verify side effects / repository calls via the repo's convention (`verify()` on mocks or state/call
+  assertions on fakes).
+- Verify teardown/disposal behavior (stream subscriptions and timers cancelled on `dispose()` /
+  `close()` / `ref.onDispose()`).
 - No UI detail testing here — that's widget-test scope.
 
 ---
 
 ## 8. Round 2 — Fix & Complete
 
-- Order: `Critical → High → Medium → Low`, within layer order (Domain → Data → Presentation).
+- Order: `Critical → High → Medium → Low`, within the detected bottom-up layer order.
 - After each change, run the affected test file and confirm green.
 - Don't change production behavior just to make a test pass.
 - Follow the naming convention and structure already present in the project.
 
 ## 9. Round 3 — Verify
 
-- Run the project verification pipeline from `agents_project.md`; use its golden-test exclusions.
+- Run the project verification pipeline from `agents_project.md` (or from `AGENTS.md` Mandatory
+  Verification Pipeline if `agents_project.md` is absent); apply its golden/screenshot tag exclusions.
 - Confirm no regressions. Check for flaky tests (async/`Timer`/`Stream`).
 - If anything still fails → Round 4 (targeted fix) or close with open items list.
 
