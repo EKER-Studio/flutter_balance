@@ -1,14 +1,15 @@
 # Agent Skills
 
-Skills are auto-discovered runbooks (`<skill-name>/SKILL.md`) that describe *how* to execute a
-procedure. Agent personas in `.agents/agents/` decide *who* executes it; the project rules in
-`AGENTS.md` and `agents_project.md` always define the constraints.
+Skills are auto-discovered, standalone runbooks (`<skill-name>/SKILL.md`) that describe *how* to
+execute a procedure. Optional registered agent personas (e.g. in `.opencode/agents/` for OpenCode)
+may decide *who* executes it; the project rules in `AGENTS.md` and `agents_project.md` (if present)
+always define the constraints.
 
 ## Project-native skills
 
 | Skill | Purpose |
 | :--- | :--- |
-| `bloc-audit` | 12-dimension architecture, BLoC lifecycle, Isar, security and test audit. |
+| `architecture-audit` | 12-dimension architecture, state-management, lifecycle, database, security and test audit. |
 | `unit-test-audit` | Layer-by-layer unit test coverage auditor and test generator. |
 | `i18n-audit` | Localization auditor for hardcoded strings, ARB completeness and `supportedLocales`. |
 | `dartdoc-cleanup` | File-by-file comment translation and DartDoc cleanup. |
@@ -39,19 +40,22 @@ The following 10 skills are copied **verbatim** from
 1. `AGENTS.md` and `agents_project.md` always override any skill instruction.
 2. Project-native skills override vendored generic skills when both apply.
 3. Vendored skills are generic Flutter guidance, not project policy. In particular:
-   - `flutter-apply-architecture-best-practices` recommends MVVM with `ChangeNotifier`. This project
-     mandates **Clean Architecture + BLoC (`flutter_bloc`)**; use the skill only for layer-boundary
-     concepts, never to replace BLoC.
-   - `flutter-add-integration-test` includes Flutter Driver setup. This project uses `integration_test`;
-     do not enable a Flutter Driver extension unless explicitly migrating legacy `flutter_driver` tests
-     and confirming the extension is needed.
+   - `flutter-apply-architecture-best-practices` recommends MVVM with `ChangeNotifier`. When
+     `agents_project.md` defines a different architecture (e.g. Clean Architecture + Riverpod / BLoC),
+     `agents_project.md` takes strict precedence. When `agents_project.md` is absent, inspect
+     `pubspec.yaml` and existing `lib/` conventions and preserve the repository's established
+     architecture and state management rather than refactoring it to MVVM/`ChangeNotifier`.
+   - `flutter-add-integration-test` includes Flutter Driver setup. Use standard `integration_test`
+     unless explicitly configuring or migrating legacy `flutter_driver` tests.
    - `flutter-use-http-package` includes a `FutureBuilder` UI example and suggests adding `http`.
-     Use only its transport guidance here: keep requests in the data layer, map errors to domain
-     `Failure`s, expose state through BLoC, and flag dependency changes before adding a package.
-   - `flutter-setup-localization` describes bootstrapping a new app. This project already uses
-     `l10n.yaml`, ARB files and `flutter gen-l10n`; use the skill as a reference only.
+     Keep transport logic in the data layer, map errors to domain `Failure`s, expose state through the
+     project's state management, and flag dependency changes per `AGENTS.md`.
+   - `flutter-setup-localization` describes bootstrapping a new app; use as reference if `l10n.yaml`
+     is already configured.
+   - `flutter-add-widget-preview` targets the `widget_previews` package; use only if configured in
+     `pubspec.yaml`.
    - Steps that require Dart/Flutter MCP tools are optional. When MCP is not configured, use the
-     `flutter` CLI and the existing `integration_test/` and `test/` conventions instead.
+     `flutter` CLI and the project's existing test conventions instead.
 
 ## Syncing with upstream
 
