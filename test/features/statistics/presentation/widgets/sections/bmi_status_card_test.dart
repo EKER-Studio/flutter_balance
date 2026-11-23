@@ -103,6 +103,26 @@ void main() {
       expect(find.text('In healthy BMI range'), findsOneWidget);
     });
 
+    testWidgets(
+      'lays out the BMI spectrum at 2.5x text scale without overflow',
+      (tester) async {
+        tester.platformDispatcher.textScaleFactorTestValue = 2.5;
+        addTearDown(tester.platformDispatcher.clearTextScaleFactorTestValue);
+
+        final entries = [
+          WeightEntry(id: 1, weightKg: 80.0, dateTime: DateTime.now()),
+        ];
+
+        await tester.pumpWidget(
+          buildSubject(entries: entries, heightCm: 180.0),
+        );
+        await tester.pumpAndSettle();
+
+        expect(find.text('18.5 – 24.9'), findsOneWidget);
+        expect(tester.takeException(), isNull);
+      },
+    );
+
     testWidgets('tapping info button opens BmiLegendDialog', (tester) async {
       final entries = [
         WeightEntry(id: 1, weightKg: 80.0, dateTime: DateTime.now()),

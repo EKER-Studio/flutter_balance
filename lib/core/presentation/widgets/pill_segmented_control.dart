@@ -97,7 +97,7 @@ class PillSegmentedControl<T> extends StatelessWidget {
               onTap: () => onValueChanged(segment.value),
               child: ConstrainedBox(
                 constraints: const BoxConstraints(
-                  minHeight: 44.0,
+                  minHeight: 48.0,
                   minWidth: 48.0,
                 ),
                 child: Padding(

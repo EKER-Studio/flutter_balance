@@ -357,28 +357,30 @@ class BmiStatusCard extends StatelessWidget {
           ),
         ),
         const SizedBox(height: 4),
-        Row(
-          mainAxisAlignment: MainAxisAlignment.spaceBetween,
+        Wrap(
+          alignment: WrapAlignment.spaceBetween,
+          spacing: 8,
+          runSpacing: 4,
           children: [
             Text(
               '< 18.5',
               style: Theme.of(context).textTheme.labelSmall
-                  ?.copyWith(fontSize: 10, color: cs.onSurfaceVariant),
+                  ?.copyWith(color: cs.onSurfaceVariant),
             ),
             Text(
               '18.5 – 24.9',
               style: Theme.of(context).textTheme.labelSmall
-                  ?.copyWith(fontSize: 10, color: cs.onSurfaceVariant),
+                  ?.copyWith(color: cs.onSurfaceVariant),
             ),
             Text(
               '25 – 29.9',
               style: Theme.of(context).textTheme.labelSmall
-                  ?.copyWith(fontSize: 10, color: cs.onSurfaceVariant),
+                  ?.copyWith(color: cs.onSurfaceVariant),
             ),
             Text(
               '≥ 30',
               style: Theme.of(context).textTheme.labelSmall
-                  ?.copyWith(fontSize: 10, color: cs.onSurfaceVariant),
+                  ?.copyWith(color: cs.onSurfaceVariant),
             ),
           ],
         ),

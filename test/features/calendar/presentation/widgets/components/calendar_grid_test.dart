@@ -42,6 +42,23 @@ void main() {
       expect(find.byType(CalendarDayCell), findsNWidgets(30));
     });
 
+    testWidgets('enforces the 48dp minimum touch target', (tester) async {
+      await pumpGrid(
+        tester,
+        CalendarGrid(
+          focusedMonth: DateTime(2024, 6, 1),
+          selectedDate: DateTime(2024, 6, 15),
+          entries: const [],
+          firstDayOfWeek: FirstDayOfWeek.monday,
+          onDaySelected: (_, _) {},
+        ),
+      );
+
+      final size = tester.getSize(find.byType(CalendarDayCell).first);
+      expect(size.height, greaterThanOrEqualTo(48));
+      expect(size.width, greaterThanOrEqualTo(48));
+    });
+
     testWidgets('renders 42 cells with FirstDayOfWeek.sunday', (tester) async {
       final focusedMonth = DateTime(2024, 6, 1);
       final selectedDate = DateTime(2024, 6, 15);

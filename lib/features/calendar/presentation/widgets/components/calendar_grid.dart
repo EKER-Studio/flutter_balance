@@ -95,7 +95,7 @@ class CalendarGrid extends StatelessWidget {
         crossAxisCount: 7,
         mainAxisSpacing: 4,
         crossAxisSpacing: 0,
-        mainAxisExtent: 40,
+        mainAxisExtent: 48,
       ),
       itemCount: totalCells,
       itemBuilder: (context, index) {

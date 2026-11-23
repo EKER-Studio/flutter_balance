@@ -44,5 +44,29 @@ void main() {
       await tester.tap(find.byKey(const Key('initial_weight_date_picker')));
       expect(tapped, isTrue);
     });
+
+    testWidgets('exposes button semantics with a localized hint', (
+      tester,
+    ) async {
+      final handle = tester.ensureSemantics();
+
+      await tester.pumpWidget(
+        buildTestWidget(
+          selectedTimestamp: DateTime(2026, 5, 20, 14, 30),
+          onTap: () {},
+        ),
+      );
+      await tester.pumpAndSettle();
+
+      final semantics = tester
+          .getSemantics(
+            find.byKey(const Key('initial_weight_date_picker_semantics')),
+          )
+          .getSemanticsData();
+      expect(semantics.flagsCollection.isButton, isTrue);
+      expect(semantics.hint, isNotEmpty);
+
+      handle.dispose();
+    });
   });
 }

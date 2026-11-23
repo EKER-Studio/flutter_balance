@@ -149,9 +149,8 @@ class WeightLineChart extends StatelessWidget {
                             ? value.toStringAsFixed(0)
                             : value.toStringAsFixed(1),
                         textAlign: TextAlign.end,
-                        style: Theme.of(context).textTheme.bodySmall?.copyWith(
+                        style: Theme.of(context).textTheme.labelSmall?.copyWith(
                           color: Theme.of(context).colorScheme.onSurfaceVariant,
-                          fontSize: 11,
                           fontWeight: FontWeight.w500,
                         ),
                       ),
@@ -303,7 +302,6 @@ class WeightLineChart extends StatelessWidget {
         style: Theme.of(context).textTheme.bodySmall?.copyWith(
           color: Theme.of(context).colorScheme.onSurfaceVariant,
           fontFamily: 'Roboto',
-          fontSize: 12,
         ),
       ),
     );

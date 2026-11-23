@@ -106,7 +106,6 @@ class MilestoneBadge extends StatelessWidget {
                   style: Theme.of(context).textTheme.labelSmall?.copyWith(
                     fontWeight: isUnlocked ? FontWeight.w600 : FontWeight.w500,
                     color: isUnlocked ? cs.onSurface : cs.onSurfaceVariant,
-                    fontSize: 10.5,
                     height: 1.15,
                   ),
                 ),

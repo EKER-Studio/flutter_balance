@@ -45,6 +45,25 @@ void main() {
     expect(selected, 'B');
   });
 
+  testWidgets('enforces the 48dp minimum tap target', (tester) async {
+    await tester.pumpWidget(
+      buildSubject<String>(
+        selectedValue: 'A',
+        segments: const [
+          PillSegment(value: 'A', label: 'Option A', key: Key('opt_a')),
+          PillSegment(value: 'B', label: 'Option B', key: Key('opt_b')),
+        ],
+        onValueChanged: (_) {},
+      ),
+    );
+
+    for (final key in [const Key('opt_a'), const Key('opt_b')]) {
+      final size = tester.getSize(find.byKey(key));
+      expect(size.height, greaterThanOrEqualTo(48));
+      expect(size.width, greaterThanOrEqualTo(48));
+    }
+  });
+
   testWidgets('renders in non-expanding centered mode', (tester) async {
     await tester.pumpWidget(
       buildSubject<int>(

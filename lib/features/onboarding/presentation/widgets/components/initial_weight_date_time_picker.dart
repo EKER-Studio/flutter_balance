@@ -21,16 +21,22 @@ class InitialWeightDateTimePicker extends StatelessWidget {
         .add_jm()
         .format(selectedTimestamp);
 
-    return InkWell(
-      key: const Key('initial_weight_date_picker'),
-      onTap: onTap,
-      borderRadius: BorderRadius.circular(8.0),
-      child: InputDecorator(
-        decoration: InputDecoration(
-          labelText: l10n.measurementDateTimeLabel,
-          suffixIcon: const Icon(Icons.calendar_today_outlined),
+    return Semantics(
+      key: const Key('initial_weight_date_picker_semantics'),
+      button: true,
+      label: '${l10n.measurementDateTimeLabel}: $formattedDate',
+      hint: l10n.doubleTapToOpenCalendarHint,
+      child: InkWell(
+        key: const Key('initial_weight_date_picker'),
+        onTap: onTap,
+        borderRadius: BorderRadius.circular(8.0),
+        child: InputDecorator(
+          decoration: InputDecoration(
+            labelText: l10n.measurementDateTimeLabel,
+            suffixIcon: const Icon(Icons.calendar_today_outlined),
+          ),
+          child: Text(formattedDate, style: theme.textTheme.bodyLarge),
         ),
-        child: Text(formattedDate, style: theme.textTheme.bodyLarge),
       ),
     );
   }

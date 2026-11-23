@@ -100,6 +100,15 @@ void main() {
         expect(find.text('Average Weight'), findsOneWidget);
         expect(find.text('Measurements'), findsOneWidget);
         expect(find.text('+5'), findsOneWidget);
+
+        for (final key in [
+          const Key('period_comparison_7'),
+          const Key('period_comparison_30'),
+        ]) {
+          final size = tester.getSize(find.byKey(key));
+          expect(size.height, greaterThanOrEqualTo(48));
+          expect(size.width, greaterThanOrEqualTo(48));
+        }
       },
     );
   });
