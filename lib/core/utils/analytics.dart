@@ -1370,16 +1370,6 @@ class AppAnalytics {
     return logEvent(name: 'statistics_pull_to_refresh');
   }
 
-  /// Logs tapping an individual habit/activity metric item on the Statistics screen.
-  ///
-  /// @param metricKey Key identifier for the habit metric (e.g. 'streak', 'frequency').
-  static Future<void> logStatisticsHabitMetricTapped(String metricKey) {
-    return logEvent(
-      name: 'statistics_habit_metric_tapped',
-      parameters: {'metric_key': metricKey},
-    );
-  }
-
   /// Logs tapping an individual weight detail row (highest/lowest/average) in statistics.
   ///
   /// @param label The label of the clicked statistic (e.g. 'highest', 'lowest', 'average').

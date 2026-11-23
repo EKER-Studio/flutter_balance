@@ -237,7 +237,6 @@ void main() {
         await AppAnalytics.logCalendarPullToRefresh();
         await AppAnalytics.logCalendarErrorRetryClicked();
         await AppAnalytics.logStatisticsPullToRefresh();
-        await AppAnalytics.logStatisticsHabitMetricTapped('streak');
         await AppAnalytics.logStatisticsWeightDetailRowTapped('highest');
         await AppAnalytics.logSettingsAppVersionTapped('1.0.0');
         await AppAnalytics.logNotificationScheduled(isExact: true);
