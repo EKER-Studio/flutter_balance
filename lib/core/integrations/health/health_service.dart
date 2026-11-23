@@ -3,6 +3,7 @@ import 'dart:io';
 import 'package:flutter/foundation.dart';
 import 'package:health/health.dart';
 import 'package:permission_handler/permission_handler.dart';
+import 'package:balance/core/utils/app_log.dart';
 import 'package:balance/core/utils/crash_reporter.dart';
 import 'package:url_launcher/url_launcher.dart';
 import 'package:balance/features/weight/domain/entities/weight_entry.dart';
@@ -150,7 +151,9 @@ class NativeHealthService implements HealthService {
         await _health.configure();
         _isConfigured = true;
         if (kDebugMode) {
-          debugPrint('[HealthService] Health plugin configured successfully.');
+          AppLog.debug(
+            '[HealthService] Health plugin configured successfully.',
+          );
         }
       } catch (e, stack) {
         AppCrashReporter.recordError(
@@ -178,7 +181,7 @@ class NativeHealthService implements HealthService {
       await _ensureConfigured();
       final sdkStatus = await _health.getHealthConnectSdkStatus();
       if (kDebugMode) {
-        debugPrint('[HealthService] Health Connect SDK Status: $sdkStatus');
+        AppLog.debug('[HealthService] Health Connect SDK Status: $sdkStatus');
       }
       return sdkStatus == HealthConnectSdkStatus.sdkAvailable;
     } catch (e, stack) {
@@ -237,7 +240,7 @@ class NativeHealthService implements HealthService {
   Future<bool> requestPermissions() async {
     try {
       if (kDebugMode) {
-        debugPrint('[HealthService] Requesting permissions for WEIGHT...');
+        AppLog.debug('[HealthService] Requesting permissions for WEIGHT...');
       }
       await _ensureConfigured();
       final bool granted;

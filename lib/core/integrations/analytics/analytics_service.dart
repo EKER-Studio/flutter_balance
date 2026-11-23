@@ -1,5 +1,6 @@
 import 'package:flutter/foundation.dart';
 import 'package:firebase_analytics/firebase_analytics.dart';
+import 'package:balance/core/utils/app_log.dart';
 import 'package:balance/core/utils/crash_reporter.dart';
 
 /// Contract for telemetry event and screen view dispatching.
@@ -118,7 +119,7 @@ class FirebaseAnalyticsService implements AnalyticsService {
     String? screenClass,
   }) async {
     if (kDebugMode) {
-      debugPrint(
+      AppLog.debug(
         '[AnalyticsService] ScreenView: $screenName (class: $screenClass)',
       );
     }
@@ -144,7 +145,7 @@ class FirebaseAnalyticsService implements AnalyticsService {
     Map<String, Object>? parameters,
   }) async {
     if (kDebugMode) {
-      debugPrint('[AnalyticsService] Event: $name | Params: $parameters');
+      AppLog.debug('[AnalyticsService] Event: $name | Params: $parameters');
     }
     if (!_isFirebaseAvailable || !_collectionEnabled) return;
     try {

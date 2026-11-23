@@ -5,6 +5,7 @@ import 'package:flutter/foundation.dart';
 import 'package:flutter_secure_storage/flutter_secure_storage.dart';
 import 'package:isar_community/isar.dart';
 import 'package:balance/core/database/database_module.dart';
+import 'package:balance/core/utils/app_log.dart';
 import 'package:balance/core/utils/field_cipher.dart';
 import 'package:balance/features/weight/data/models/weight_entry_model.dart';
 import 'package:balance/features/weight/domain/entities/weight_entry.dart';
@@ -240,7 +241,7 @@ class IsarWeightRepository implements WeightRepository {
       stored = await secureStorage.read(key: 'isar_encryption_key');
     } catch (e) {
       if (kDebugMode) {
-        debugPrint(
+        AppLog.debug(
           '[IsarWeightRepository] Error reading key from secureStorage: ${e.runtimeType}',
         );
       }
@@ -343,7 +344,7 @@ class IsarWeightRepository implements WeightRepository {
         // device and authenticates.
         _encryptionKey = null;
         if (kDebugMode) {
-          debugPrint(
+          AppLog.debug(
             '[IsarWeightRepository] watchAllEntries failure: $error\n$stack',
           );
         }
@@ -386,7 +387,7 @@ class IsarWeightRepository implements WeightRepository {
             rethrow;
           } catch (e) {
             if (kDebugMode) {
-              debugPrint(
+              AppLog.debug(
                 '[IsarWeightRepository] watchAllEntries decryption error: '
                 '${e.runtimeType}',
               );
@@ -419,7 +420,7 @@ class IsarWeightRepository implements WeightRepository {
       rethrow;
     } on IsarError catch (e) {
       if (kDebugMode) {
-        debugPrint(
+        AppLog.debug(
           '[IsarWeightRepository] getAllEntries IsarError: ${e.runtimeType}',
         );
       }
@@ -430,7 +431,7 @@ class IsarWeightRepository implements WeightRepository {
       );
     } catch (e) {
       if (kDebugMode) {
-        debugPrint(
+        AppLog.debug(
           '[IsarWeightRepository] getAllEntries unexpected error: ${e.runtimeType}',
         );
       }
@@ -464,7 +465,7 @@ class IsarWeightRepository implements WeightRepository {
       rethrow;
     } on IsarError catch (e) {
       if (kDebugMode) {
-        debugPrint(
+        AppLog.debug(
           '[IsarWeightRepository] getEntriesBetween IsarError: ${e.runtimeType}',
         );
       }
@@ -475,7 +476,7 @@ class IsarWeightRepository implements WeightRepository {
       );
     } catch (e) {
       if (kDebugMode) {
-        debugPrint(
+        AppLog.debug(
           '[IsarWeightRepository] getEntriesBetween unexpected error: ${e.runtimeType}',
         );
       }
@@ -506,7 +507,7 @@ class IsarWeightRepository implements WeightRepository {
       rethrow;
     } on IsarError catch (e) {
       if (kDebugMode) {
-        debugPrint(
+        AppLog.debug(
           '[IsarWeightRepository] addEntry IsarError: ${e.runtimeType}',
         );
       }
@@ -517,7 +518,7 @@ class IsarWeightRepository implements WeightRepository {
       );
     } catch (e) {
       if (kDebugMode) {
-        debugPrint(
+        AppLog.debug(
           '[IsarWeightRepository] addEntry unexpected error: ${e.runtimeType}',
         );
       }
@@ -541,7 +542,7 @@ class IsarWeightRepository implements WeightRepository {
       });
     } on IsarError catch (e) {
       if (kDebugMode) {
-        debugPrint(
+        AppLog.debug(
           '[IsarWeightRepository] deleteEntry IsarError: ${e.runtimeType}',
         );
       }
@@ -552,7 +553,7 @@ class IsarWeightRepository implements WeightRepository {
       );
     } catch (e) {
       if (kDebugMode) {
-        debugPrint(
+        AppLog.debug(
           '[IsarWeightRepository] deleteEntry unexpected error: ${e.runtimeType}',
         );
       }
@@ -702,7 +703,7 @@ class IsarWeightRepository implements WeightRepository {
       rethrow;
     } on IsarError catch (e) {
       if (kDebugMode) {
-        debugPrint(
+        AppLog.debug(
           '[IsarWeightRepository] bulkImportEntries IsarError: ${e.runtimeType}',
         );
       }
@@ -713,7 +714,7 @@ class IsarWeightRepository implements WeightRepository {
       );
     } catch (e) {
       if (kDebugMode) {
-        debugPrint(
+        AppLog.debug(
           '[IsarWeightRepository] bulkImportEntries unexpected error: ${e.runtimeType}',
         );
       }
@@ -802,7 +803,7 @@ class IsarWeightRepository implements WeightRepository {
       rethrow;
     } catch (e) {
       if (kDebugMode) {
-        debugPrint('[IsarWeightRepository] syncRemoteEntries error: $e');
+        AppLog.debug('[IsarWeightRepository] syncRemoteEntries error: $e');
       }
       throw WeightRepositoryException(
         type: WeightErrorType.writeFailed,
@@ -824,7 +825,7 @@ class IsarWeightRepository implements WeightRepository {
       });
     } on IsarError catch (e) {
       if (kDebugMode) {
-        debugPrint(
+        AppLog.debug(
           '[IsarWeightRepository] clearAllData IsarError: ${e.runtimeType}',
         );
       }
@@ -835,7 +836,7 @@ class IsarWeightRepository implements WeightRepository {
       );
     } catch (e) {
       if (kDebugMode) {
-        debugPrint(
+        AppLog.debug(
           '[IsarWeightRepository] clearAllData unexpected error: ${e.runtimeType}',
         );
       }

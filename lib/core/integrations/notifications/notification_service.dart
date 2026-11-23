@@ -7,6 +7,7 @@ import 'package:balance/core/config/app_environment.dart';
 import 'package:balance/core/presentation/navigation/app_routes.dart';
 import 'package:balance/core/presentation/theme/app_theme.dart';
 import 'package:balance/core/utils/analytics.dart';
+import 'package:balance/core/utils/app_log.dart';
 import 'package:balance/core/utils/crash_reporter.dart';
 import 'package:timezone/data/latest.dart' as tz_data;
 import 'package:timezone/timezone.dart' as tz;
@@ -204,7 +205,7 @@ class NotificationService {
       final granted =
           (androidGranted ?? true) && (iosGranted ?? macosGranted ?? true);
       if (kDebugMode) {
-        debugPrint(
+        AppLog.debug(
           '[NotificationService] requestPermissions -> '
           'android=$androidGranted ios=$iosGranted macOS=$macosGranted '
           'granted=$granted',
@@ -275,14 +276,14 @@ class NotificationService {
       AppAnalytics.logNotificationScheduled(isExact: false);
 
       if (kDebugMode) {
-        debugPrint(
+        AppLog.debug(
           '[NotificationService] scheduled daily reminder for $scheduledDate '
           '(main isolate: ${Isolate.current.debugName == 'main'})',
         );
       }
       return true;
     } catch (e, stack) {
-      debugPrint(
+      AppLog.debug(
         '[NotificationService] scheduleDailyReminder failed: $e\n$stack',
       );
       AppCrashReporter.recordError(

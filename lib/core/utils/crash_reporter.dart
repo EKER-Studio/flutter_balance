@@ -4,6 +4,7 @@ import 'package:firebase_crashlytics/firebase_crashlytics.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/services.dart' show MissingPluginException;
 import 'package:path_provider/path_provider.dart';
+import 'package:balance/core/utils/app_log.dart';
 import 'package:balance/core/utils/crash_log.dart';
 
 /// Centralized crash reporting and non-fatal exception logging utility.
@@ -53,14 +54,14 @@ class AppCrashReporter {
       } catch (e) {
         // Crash reporting must never throw or disrupt application execution.
         if (kDebugMode) {
-          debugPrint('[AppCrashReporter] Crashlytics recordError failed: $e');
+          AppLog.debug('[AppCrashReporter] Crashlytics recordError failed: $e');
         }
       }
     }
 
     if (kDebugMode) {
       final reasonStr = reason != null ? ' [Reason: $reason]' : '';
-      debugPrint(
+      AppLog.debug(
         '[AppCrashReporter] ${fatal ? "FATAL" : "NON-FATAL"}$reasonStr: $error\n$effectiveStack',
       );
     }
@@ -93,7 +94,7 @@ class AppCrashReporter {
       // Local logging must never throw.
       // Suppress missing plugin in headless tests.
       if (e is! MissingPluginException && kDebugMode) {
-        debugPrint('[AppCrashReporter] writeCrashLog failed: $e');
+        AppLog.debug('[AppCrashReporter] writeCrashLog failed: $e');
       }
     }
   }
@@ -111,7 +112,7 @@ class AppCrashReporter {
     } catch (e) {
       // Suppress missing plugin in headless tests.
       if (e is! MissingPluginException && kDebugMode) {
-        debugPrint('[AppCrashReporter] _trimCrashLog failed: $e');
+        AppLog.debug('[AppCrashReporter] _trimCrashLog failed: $e');
       }
     }
   }

@@ -5,6 +5,7 @@ import 'package:flutter/services.dart';
 import 'package:local_auth/local_auth.dart';
 import 'package:local_auth_android/local_auth_android.dart';
 import 'package:local_auth_darwin/local_auth_darwin.dart';
+import 'package:balance/core/utils/app_log.dart';
 import 'package:balance/core/utils/crash_reporter.dart';
 import 'package:local_auth_platform_interface/local_auth_platform_interface.dart';
 import 'package:balance/l10n/app_localizations.dart';
@@ -82,12 +83,12 @@ class BiometricService {
     try {
       final canCheck = await _authentication.canCheckBiometrics;
       if (kDebugMode) {
-        debugPrint('[BiometricService] canCheckBiometrics: $canCheck');
+        AppLog.debug('[BiometricService] canCheckBiometrics: $canCheck');
       }
       if (!canCheck) return false;
       final biometrics = await _authentication.getAvailableBiometrics();
       if (kDebugMode) {
-        debugPrint('[BiometricService] getAvailableBiometrics: $biometrics');
+        AppLog.debug('[BiometricService] getAvailableBiometrics: $biometrics');
       }
       return biometrics.isNotEmpty;
     } catch (e, stack) {
@@ -107,12 +108,12 @@ class BiometricService {
     try {
       final deviceSupported = await _authentication.isDeviceSupported();
       if (kDebugMode) {
-        debugPrint('[BiometricService] isDeviceSupported: $deviceSupported');
+        AppLog.debug('[BiometricService] isDeviceSupported: $deviceSupported');
       }
       if (!deviceSupported) return false;
       final canCheck = await _authentication.canCheckBiometrics;
       if (kDebugMode) {
-        debugPrint('[BiometricService] canCheckBiometrics: $canCheck');
+        AppLog.debug('[BiometricService] canCheckBiometrics: $canCheck');
       }
       return canCheck;
     } catch (e, stack) {
@@ -136,11 +137,11 @@ class BiometricService {
     try {
       final deviceSupported = await _authentication.isDeviceSupported();
       if (kDebugMode) {
-        debugPrint('[BiometricService] isDeviceSupported: $deviceSupported');
+        AppLog.debug('[BiometricService] isDeviceSupported: $deviceSupported');
       }
       final canCheck = await _authentication.canCheckBiometrics;
       if (kDebugMode) {
-        debugPrint('[BiometricService] canCheckBiometrics: $canCheck');
+        AppLog.debug('[BiometricService] canCheckBiometrics: $canCheck');
       }
       return deviceSupported || canCheck;
     } catch (e, stack) {
@@ -182,7 +183,7 @@ class BiometricService {
   }) async {
     if (_activeAuthFuture != null) {
       if (kDebugMode) {
-        debugPrint(
+        AppLog.debug(
           '[BiometricService] Authentication already in progress. Re-using active Future.',
         );
       }
@@ -213,7 +214,7 @@ class BiometricService {
     try {
       final canAuth = await canAuthenticate();
       if (kDebugMode) {
-        debugPrint(
+        AppLog.debug(
           '[BiometricService] authenticate -> canAuthenticate: $canAuth',
         );
       }
@@ -232,7 +233,7 @@ class BiometricService {
         ),
       );
       if (kDebugMode) {
-        debugPrint('[BiometricService] authenticate result: $ok');
+        AppLog.debug('[BiometricService] authenticate result: $ok');
       }
       if (ok) {
         _notifyAuthenticationSuccess();

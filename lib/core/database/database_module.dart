@@ -6,6 +6,7 @@ import 'package:flutter/foundation.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_secure_storage/flutter_secure_storage.dart';
 import 'package:isar_community/isar.dart';
+import 'package:balance/core/utils/app_log.dart';
 import 'package:balance/core/utils/crash_reporter.dart';
 import 'package:path_provider/path_provider.dart';
 import 'package:balance/features/weight/data/models/weight_entry_model.dart';
@@ -236,7 +237,7 @@ class DatabaseModule {
       final instance = Isar.getInstance(dbName);
       if (instance == null || !instance.isOpen) {
         if (kDebugMode) {
-          debugPrint(
+          AppLog.debug(
             '[DatabaseModule] Isar instance invalid or closed on app resumption. Re-initializing...',
           );
         }
@@ -290,7 +291,7 @@ class DatabaseModule {
       try {
         await legacyFile.rename(quarantinePath);
         if (kDebugMode) {
-          debugPrint(
+          AppLog.debug(
             '[DatabaseModule] Quarantined legacy database to $quarantinePath '
             '(data not auto-migrated into $dbName).',
           );
@@ -328,7 +329,7 @@ class DatabaseModule {
         final backupPath = '$path/${dbName}_pre_import.isar.bak';
         await dbFile.copy(backupPath);
         if (kDebugMode) {
-          debugPrint(
+          AppLog.debug(
             '[DatabaseModule] Pre-import snapshot created at $backupPath',
           );
         }
@@ -360,7 +361,7 @@ class DatabaseModule {
       await dbFile.copy(backupPath);
       await dbFile.delete();
       if (kDebugMode) {
-        debugPrint(
+        AppLog.debug(
           '[DatabaseModule] Corrupted database backed up to $backupPath',
         );
       }
