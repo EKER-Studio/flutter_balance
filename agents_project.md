@@ -74,3 +74,21 @@ Release builds require all four signing secrets (`KEYSTORE_BASE64`, `KEYSTORE_PA
 `scripts/before_push.sh` and `/.github/workflows/ci.yml`.
 Once all applicable steps are green and the Resource Lifecycle checklist above is verified, commit per `AGENTS.md` →
 Git & Version Control (autonomous commit is enabled for this repo, since this file exists).
+
+### SDK & Dependency Upgrade Notes
+- **Material UI migration:** Flutter 3.47+ deprecates `package:flutter/material.dart` in favour of
+  `package:material_ui/material_ui.dart`. The migration must replace every Material import, the
+  `flutter_localizations` delegates, and the generated localization imports in one change because
+  `material_ui`, `cupertino_ui`, and the legacy Flutter libraries expose distinct types. Until then,
+  `analysis_options.yaml` keeps `deprecated_member_use: ignore`; remove that suppression in the same change.
+- **Built-in Kotlin (KGP warning):** Android builds warn that `health` 13.3.2 and `home_widget` apply the
+  Kotlin Gradle Plugin because `android/gradle.properties` sets `android.builtInKotlin=false` and
+  `android.newDsl=false`. `health` 14.0.0 is built-in-Kotlin-ready and already requires compileSdk 37 / AGP
+  9.1 (both satisfied), but it is a breaking major upgrade with health API changes; `home_widget` 0.10.0
+  already handles AGP 9 built-in Kotlin conditionally. Before raising the Flutter SDK constraint, upgrade
+  `health` to 14, remove both Gradle migration flags, and run the full Android debug build plus health tests.
+  Do not raise the Flutter constraint while these flags are still required.
+- **file_picker:** the former `android_file_picker` override was removed after `file_picker` 13.4.1 began
+  requiring `android_file_picker` ^2.2.0 directly. Keep the dependency transitive unless upstream constraints
+  regress.
+

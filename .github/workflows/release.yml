@@ -18,18 +18,33 @@ jobs:
       - name: Checkout repository
         uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
 
-      - name: Preflight release signing secrets
+      - name: Preflight release secrets
         env:
           KEYSTORE_BASE64: ${{ secrets['KEYSTORE_BASE64'] }}
           KEYSTORE_PASSWORD: ${{ secrets['KEYSTORE_PASSWORD'] }}
           KEY_ALIAS: ${{ secrets['KEY_ALIAS'] }}
           KEY_PASSWORD: ${{ secrets['KEY_PASSWORD'] }}
+          FIREBASE_GOOGLE_SERVICES_JSON_BASE64: ${{ secrets['FIREBASE_GOOGLE_SERVICES_JSON_BASE64'] }}
+          FIREBASE_GOOGLE_SERVICE_INFO_PLIST_BASE64: ${{ secrets['FIREBASE_GOOGLE_SERVICE_INFO_PLIST_BASE64'] }}
+          FIREBASE_OPTIONS_DART_BASE64: ${{ secrets['FIREBASE_OPTIONS_DART_BASE64'] }}
         run: |
           if [ -z "$KEYSTORE_BASE64" ] || [ -z "$KEYSTORE_PASSWORD" ] || \
              [ -z "$KEY_ALIAS" ] || [ -z "$KEY_PASSWORD" ]; then
             echo "::error::Release signing is incomplete. Configure KEYSTORE_BASE64, KEYSTORE_PASSWORD, KEY_ALIAS, and KEY_PASSWORD."
             exit 1
           fi
+
+          missing=0
+          for secret_name in \
+            FIREBASE_GOOGLE_SERVICES_JSON_BASE64 \
+            FIREBASE_GOOGLE_SERVICE_INFO_PLIST_BASE64 \
+            FIREBASE_OPTIONS_DART_BASE64; do
+            if [ -z "${!secret_name}" ]; then
+              echo "::error::Release Firebase configuration is incomplete: $secret_name is not set."
+              missing=1
+            fi
+          done
+          exit "$missing"
 
       - name: Install Java 17
         uses: actions/setup-java@b6effb05e454b25005698d916606bdc6ffcbf961 # v5
@@ -64,47 +79,42 @@ jobs:
       - name: Install dependencies
         run: flutter pub get
 
-      - name: Restore Firebase configuration or generate CI stub
+      - name: Restore production Firebase configuration
         env:
-          FIREBASE_GOOGLE_SERVICES_JSON_BASE64: ${{ secrets.FIREBASE_GOOGLE_SERVICES_JSON_BASE64 }}
-          FIREBASE_GOOGLE_SERVICE_INFO_PLIST_BASE64: ${{ secrets.FIREBASE_GOOGLE_SERVICE_INFO_PLIST_BASE64 }}
-          FIREBASE_OPTIONS_DART_BASE64: ${{ secrets.FIREBASE_OPTIONS_DART_BASE64 }}
+          FIREBASE_GOOGLE_SERVICES_JSON_BASE64: ${{ secrets['FIREBASE_GOOGLE_SERVICES_JSON_BASE64'] }}
+          FIREBASE_GOOGLE_SERVICE_INFO_PLIST_BASE64: ${{ secrets['FIREBASE_GOOGLE_SERVICE_INFO_PLIST_BASE64'] }}
+          FIREBASE_OPTIONS_DART_BASE64: ${{ secrets['FIREBASE_OPTIONS_DART_BASE64'] }}
         run: |
-          if [ -n "$FIREBASE_GOOGLE_SERVICES_JSON_BASE64" ]; then
-            echo "$FIREBASE_GOOGLE_SERVICES_JSON_BASE64" | base64 --decode > android/app/google-services.json
-          elif [ ! -f "android/app/google-services.json" ]; then
-            mkdir -p android/app
-            echo '{"project_info":{"project_number":"1234567890","project_id":"dummy-ci-project","storage_bucket":"dummy-ci-project.appspot.com"},"client":[{"client_info":{"mobilesdk_app_id":"1:1234567890:android:dummyappid","android_client_info":{"package_name":"com.ekerstudio.balance"}},"oauth_client":[],"api_key":[{"current_key":"dummy_api_key"}],"services":{}},{"client_info":{"mobilesdk_app_id":"1:1234567890:android:dummyappid_debug","android_client_info":{"package_name":"com.ekerstudio.balance.debug"}},"oauth_client":[],"api_key":[{"current_key":"dummy_api_key"}],"services":{}}],"configuration_version":"1"}' > android/app/google-services.json
-          fi
+          printf '%s' "$FIREBASE_GOOGLE_SERVICES_JSON_BASE64" | base64 --decode > android/app/google-services.json
+          printf '%s' "$FIREBASE_GOOGLE_SERVICE_INFO_PLIST_BASE64" | base64 --decode > ios/Runner/GoogleService-Info.plist
+          printf '%s' "$FIREBASE_OPTIONS_DART_BASE64" | base64 --decode > lib/firebase_options.dart
 
-          # Ensure google-services.json always contains the debug package client for debug builds
-          if [ -f "android/app/google-services.json" ] && ! grep -q "com.ekerstudio.balance.debug" android/app/google-services.json; then
-            python3 -c "import textwrap; exec(textwrap.dedent('''
-              import copy, json
-              with open('android/app/google-services.json', 'r+') as f:
-                  data = json.load(f)
-                  if 'client' in data and len(data['client']) > 0:
-                      debug_client = copy.deepcopy(data['client'][0])
-                      debug_client['client_info']['android_client_info']['package_name'] = 'com.ekerstudio.balance.debug'
-                      data['client'].append(debug_client)
-                      f.seek(0)
-                      json.dump(data, f, indent=2)
-                      f.truncate()
-            '''))"
-          fi
+          python3 - <<'FIREBASE_CHECK'
+          import json
+          import plistlib
+          import re
+          import sys
 
-          if [ -n "$FIREBASE_GOOGLE_SERVICE_INFO_PLIST_BASE64" ]; then
-            echo "$FIREBASE_GOOGLE_SERVICE_INFO_PLIST_BASE64" | base64 --decode > ios/Runner/GoogleService-Info.plist
-          elif [ ! -f "ios/Runner/GoogleService-Info.plist" ]; then
-            mkdir -p ios/Runner
-            echo '<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd"><plist version="1.0"><dict><key>API_KEY</key><string>dummy_api_key</string><key>GCM_SENDER_ID</key><string>1234567890</string><key>PLIST_VERSION</key><string>1</string><key>BUNDLE_ID</key><string>com.ekerstudio.balance</string><key>PROJECT_ID</key><string>dummy-ci-project</string><key>STORAGE_BUCKET</key><string>dummy-ci-project.appspot.com</string><key>GOOGLE_APP_ID</key><string>1:1234567890:ios:dummyappid</string></dict></plist>' > ios/Runner/GoogleService-Info.plist
-          fi
+          with open('android/app/google-services.json', encoding='utf-8') as file:
+              android_project = json.load(file).get('project_info', {}).get('project_id')
 
-          if [ -n "$FIREBASE_OPTIONS_DART_BASE64" ]; then
-            echo "$FIREBASE_OPTIONS_DART_BASE64" | base64 --decode > lib/firebase_options.dart
-          elif [ ! -f "lib/firebase_options.dart" ]; then
-            echo "aW1wb3J0ICdwYWNrYWdlOmZpcmViYXNlX2NvcmUvZmlyZWJhc2VfY29yZS5kYXJ0JyBzaG93IEZpcmViYXNlT3B0aW9uczsKaW1wb3J0ICdwYWNrYWdlOmZsdXR0ZXIvZm91bmRhdGlvbi5kYXJ0JyBzaG93IGRlZmF1bHRUYXJnZXRQbGF0Zm9ybSwgVGFyZ2V0UGxhdGZvcm07CgpjbGFzcyBEZWZhdWx0RmlyZWJhc2VPcHRpb25zIHsKICBzdGF0aWMgRmlyZWJhc2VPcHRpb25zIGdldCBjdXJyZW50UGxhdGZvcm0gewogICAgcmV0dXJuIGNvbnN0IEZpcmViYXNlT3B0aW9ucygKICAgICAgYXBpS2V5OiAnZHVtbXlfYXBpX2tleScsCiAgICAgIGFwcElkOiAnZHVtbXlfYXBwX2lkJywKICAgICAgbWVzc2FnaW5nU2VuZGVySWQ6ICdkdW1teV9zZW5kZXJfaWQnLAogICAgICBwcm9qZWN0SWQ6ICdkdW1teV9wcm9qZWN0X2lkJywKICAgICk7CiAgfQp9Cg==" | base64 --decode > lib/firebase_options.dart
-          fi
+          with open('ios/Runner/GoogleService-Info.plist', 'rb') as file:
+              ios_project = plistlib.load(file).get('PROJECT_ID')
+
+          with open('lib/firebase_options.dart', encoding='utf-8') as file:
+              dart_projects = set(
+                  re.findall(r"projectId:\s*['\"]([^'\"]+)['\"]", file.read())
+              )
+
+          if not android_project or not ios_project or not dart_projects:
+              sys.exit('Could not read a Firebase project id from every configuration file.')
+
+          projects = {android_project, ios_project, *dart_projects}
+          if len(projects) != 1:
+              sys.exit(f'Firebase configuration project mismatch: {sorted(projects)}')
+
+          print(f'Firebase configuration verified for project: {projects.pop()}')
+          FIREBASE_CHECK
 
       - name: Cache Isar core binary
         id: cache-isar

@@ -51,7 +51,6 @@ lib/
 │   ├── config/                   # AppEnvironment (dev, prod configurations)
 │   ├── database/                 # Database module & Isar initialization
 │   ├── di/                       # Dependency injection setup via GetIt & Injectable
-│   ├── errors/                   # Unified app error types & exception handlers
 │   ├── integrations/             # Native platform & 3rd-party integration services
 │   │   ├── analytics/            # Privacy-first telemetry service (AnalyticsService)
 │   │   ├── biometrics/           # Local authentication (Face ID/Fingerprint) & lock observer
@@ -145,7 +144,7 @@ lib/
 - **Biometric Lock**: Native biometric lock shielding on app cold start and backgrounding with `stickyAuth` set to `true` (persists the authentication prompt across brief backgrounding).
 
 ### Privacy, Analytics & Diagnostics
-- **100% Local-First Health Data**: All weight entries, target goals, height settings, BMI calculations, and calendar history are stored exclusively in the local on-device database (`isar_community`). No health measurements are sent to external servers or cloud databases.
+- **100% Local-First Health Data**: Weight measurements, notes, and measurement timestamps are stored exclusively in the local on-device database (`isar_community`), with weight values and notes encrypted at the field level. User preferences — including height, target weight, goal mode, health-sync flags, and UI settings — are persisted separately as local `HydratedBloc` JSON and are not covered by the database field encryption. No health measurements are sent to external servers or cloud databases. See [`SECURITY.md`](SECURITY.md) for the full storage and threat model.
 - **Hardware-Isolated AES-256 Field Encryption**: Weight values and notes are encrypted before they are written to Isar; encryption keys are anchored in hardware-backed Android Keystore / iOS Keychain via `flutter_secure_storage`. The cipher derives separate AES (encryption) and HMAC (integrity) sub-keys from the master key with HKDF-SHA256 (RFC 5869), preventing key reuse across protocols. Record IDs and measurement timestamps remain plaintext to support indexed queries, the Isar file itself is not encrypted, and hydrated settings (such as height and target weight) are not covered by this encryption.
 - **Firebase Analytics (`AppAnalytics`)**: Tracks non-sensitive usage metrics (screen navigations, UI interactions, feature engagement) to improve application UX. In strict adherence to privacy principles, **all raw health measurements (weights, heights, BMI numbers, goal targets) are omitted from telemetry payloads**. Analytics collection is automatically disabled in debug mode (`kDebugMode`).
 - **Firebase Crashlytics (`AppCrashReporter`)**: Captures non-fatal error reports and fatal crash stack traces for real-time defect diagnosis and performance stability. Crash logs contain technical error diagnostics and stack traces without any identifiable user health information.

@@ -53,9 +53,6 @@ dependencies:
   firebase_analytics: ^13.0.1
   home_widget: ^0.10.0
 
-dependency_overrides:
-  android_file_picker: ^2.2.0
-
 dev_dependencies:
   flutter_test:
     sdk: flutter
