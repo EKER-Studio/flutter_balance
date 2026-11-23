@@ -178,7 +178,9 @@ jobs:
         run: flutter build ios --debug --no-codesign
 
   golden-tests:
-    runs-on: ubuntu-latest
+    # Golden images are generated and verified on macOS; Linux font and
+    # rasterization differences produce false pixel mismatches.
+    runs-on: macos-latest
     timeout-minutes: 20
 
     steps:

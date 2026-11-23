@@ -1,8 +1,11 @@
-name: Nightly Integration Tests
+name: Android E2E (manual)
 
+# GitHub-hosted Linux runners do not provide KVM acceleration, so the Android
+# emulator can take longer to boot than the runner timeout. This suite is kept
+# out of the scheduled/PR gates and can be triggered on demand from the Actions
+# tab. To run it locally:
+#   flutter test integration_test/encrypted_persistence_e2e_test.dart
 on:
-  schedule:
-    - cron: '17 3 * * *'
   workflow_dispatch:
 
 permissions:
@@ -11,7 +14,7 @@ permissions:
 jobs:
   android-integration:
     runs-on: ubuntu-latest
-    timeout-minutes: 45
+    timeout-minutes: 60
 
     steps:
       - name: Checkout repository
@@ -35,9 +38,13 @@ jobs:
       - name: Run encrypted persistence integration test
         uses: reactivecircus/android-emulator-runner@a421e43855164a8197daf9d8d40fe71c6996bb0d # v2
         with:
-          api-level: 35
-          target: google_apis
+          api-level: 34
+          target: default
           arch: x86_64
           profile: pixel_6
           disable-animations: true
+          emulator-boot-timeout: 900
+          emulator-options: >-
+            -no-window -no-snapshot -gpu swiftshader_indirect
+            -noaudio -no-boot-anim -camera-back none
           script: flutter test integration_test/encrypted_persistence_e2e_test.dart
