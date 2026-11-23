@@ -73,11 +73,11 @@ void main() {
     WidgetTester tester,
     bool Function() until,
   ) async {
-    for (var i = 0; i < 30; i++) {
+    for (var i = 0; i < 750; i++) {
       await tester.runAsync(
-        () => Future<void>.delayed(const Duration(milliseconds: 250)),
+        () => Future<void>.delayed(const Duration(milliseconds: 10)),
       );
-      await tester.pump(const Duration(milliseconds: 250));
+      await tester.pump(const Duration(milliseconds: 10));
       if (until()) return;
     }
   }
@@ -355,19 +355,24 @@ void main() {
         ),
       );
 
-      await pumpForInitialization(
-        tester,
-        () => !BiometricService.instance.isAuthenticating,
-      );
-      for (var i = 0; i < 5; i++) {
-        await tester.runAsync(
-          () => Future<void>.delayed(const Duration(milliseconds: 250)),
-        );
-      }
+      var shieldSeen = false;
+      await pumpForInitialization(tester, () {
+        if (find.byType(BiometricShieldScreen).evaluate().isNotEmpty) {
+          shieldSeen = true;
+        }
+        return shieldSeen &&
+            !BiometricService.instance.isAuthenticating &&
+            (find.byType(SnackBar).evaluate().isNotEmpty ||
+                find.byType(AlertDialog).evaluate().isNotEmpty ||
+                find.byType(BiometricShieldScreen).evaluate().isEmpty);
+      });
       settingsBloc.add(const SetLocked(false));
       await tester.pumpAndSettle();
       expect(find.byType(BiometricShieldScreen), findsNothing);
 
+      // The observer suppresses re-locking within one second of a completed
+      // authentication; clear that test-only bookkeeping instead of sleeping.
+      BiometricService.resetForTesting();
       tester.binding.handleAppLifecycleStateChanged(AppLifecycleState.hidden);
       await tester.pump(const Duration(seconds: 30));
       await tester.pumpAndSettle();

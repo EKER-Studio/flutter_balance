@@ -1591,11 +1591,16 @@ void main() {
   });
 
   group('concurrency semantics', () {
+    final pendingAdd = Completer<void>();
+    final addedWeights = <double>[];
     blocTest<WeightBloc, WeightState>(
       'AddWeight drops concurrent events (droppable)',
       build: () {
-        when(() => repository.addEntry(any())).thenAnswer((_) async {
-          await Future<void>.delayed(const Duration(milliseconds: 50));
+        when(() => repository.addEntry(any())).thenAnswer((invocation) async {
+          addedWeights.add(
+            (invocation.positionalArguments.first as WeightEntry).weightKg,
+          );
+          await pendingAdd.future;
         });
         return WeightBloc(repository: repository);
       },
@@ -1604,9 +1609,14 @@ void main() {
         filteredEntries: const [],
         heightCm: 170,
       ),
-      act: (bloc) {
+      act: (bloc) async {
         bloc.add(const AddWeight(weightKg: 70));
         bloc.add(const AddWeight(weightKg: 71)); // Should be dropped
+        await pumpEventQueue();
+
+        expect(addedWeights, [70]);
+        pendingAdd.complete();
+        await pumpEventQueue();
       },
       verify: (_) {
         verify(
@@ -1634,12 +1644,18 @@ void main() {
       },
     );
 
+    final firstDelete = Completer<void>();
+    final secondDelete = Completer<void>();
+    final deleteOrder = <int>[];
     blocTest<WeightBloc, WeightState>(
       'DeleteWeight processes sequentially (sequential)',
       build: () {
-        when(() => repository.deleteEntry(any())).thenAnswer((_) async {
-          await Future<void>.delayed(const Duration(milliseconds: 50));
-        });
+        when(() => repository.deleteEntry(any()))
+            .thenAnswer((invocation) async {
+              final id = invocation.positionalArguments.first as int;
+              deleteOrder.add(id);
+              await (id == 1 ? firstDelete.future : secondDelete.future);
+            });
         return WeightBloc(repository: repository);
       },
       seed: () => WeightLoaded(
@@ -1647,9 +1663,20 @@ void main() {
         filteredEntries: const [],
         heightCm: 170,
       ),
-      act: (bloc) {
+      act: (bloc) async {
         bloc.add(const DeleteWeight(1));
         bloc.add(const DeleteWeight(2));
+        await pumpEventQueue();
+
+        // The second delete must wait until the first one completes.
+        expect(deleteOrder, [1]);
+
+        firstDelete.complete();
+        await pumpEventQueue();
+        expect(deleteOrder, [1, 2]);
+
+        secondDelete.complete();
+        await pumpEventQueue();
       },
       verify: (_) {
         verifyInOrder([

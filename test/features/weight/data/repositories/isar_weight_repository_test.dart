@@ -28,7 +28,7 @@ Future<void> waitUntil(
     if (DateTime.now().isAfter(deadline)) {
       fail('Timed out waiting for condition');
     }
-    await Future<void>.delayed(const Duration(milliseconds: 50));
+    await Future<void>.delayed(const Duration(milliseconds: 10));
   }
 }
 

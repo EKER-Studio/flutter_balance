@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -115,8 +117,9 @@ void main() {
     testWidgets('shows a loading spinner while license data resolves', (
       tester,
     ) async {
+      final licenseGate = Completer<void>();
       LicenseRegistry.addLicense(() async* {
-        await Future<void>.delayed(const Duration(milliseconds: 50));
+        await licenseGate.future;
         yield const LicenseEntryWithLineBreaks(<String>['slow_pkg'], 'Slow');
       });
 
@@ -128,8 +131,8 @@ void main() {
       // of the resolved snapshot yet.
       expect(find.text('v1.1.0'), findsNothing);
 
-      await tester.pump();
-      await tester.pump(const Duration(milliseconds: 100));
+      licenseGate.complete();
+      await tester.pumpAndSettle();
 
       expect(find.byType(CircularProgressIndicator), findsNothing);
       expect(find.text('slow_pkg'), findsOneWidget);

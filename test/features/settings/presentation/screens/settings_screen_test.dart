@@ -138,6 +138,22 @@ void main() {
   late AppSettingsBloc settingsBloc;
   late Directory tempDir;
 
+  Future<void> pumpUntil(
+    WidgetTester tester,
+    bool Function() condition, {
+    Duration timeout = const Duration(seconds: 5),
+  }) async {
+    final deadline = DateTime.now().add(timeout);
+    while (DateTime.now().isBefore(deadline)) {
+      await tester.runAsync(
+        () => Future<void>.delayed(const Duration(milliseconds: 10)),
+      );
+      await tester.pump(const Duration(milliseconds: 10));
+      if (condition()) return;
+    }
+    fail('Timed out waiting for condition');
+  }
+
   setUpAll(() {
     registerFallbackValue(const SubscribeToWeightChanges());
   });
@@ -1312,7 +1328,6 @@ void main() {
       await tester.runAsync(() async {
         await tester.tap(find.text('Import data from CSV'));
         await tester.pump();
-        await Future<void>.delayed(const Duration(milliseconds: 300));
       });
       await tester.pumpAndSettle();
 
@@ -1434,8 +1449,11 @@ void main() {
       await tester.runAsync(() async {
         await tester.tap(find.text('Export data to CSV'));
         await tester.pump();
-        await Future<void>.delayed(const Duration(milliseconds: 300));
       });
+      await pumpUntil(
+        tester,
+        () => find.text('Export completed successfully.').evaluate().isNotEmpty,
+      );
       await tester.pumpAndSettle();
 
       expect(tempDir.listSync().isNotEmpty, isTrue);
@@ -1470,8 +1488,11 @@ void main() {
       await tester.runAsync(() async {
         await tester.tap(find.text('Export data to CSV'));
         await tester.pump();
-        await Future<void>.delayed(const Duration(milliseconds: 300));
       });
+      await pumpUntil(
+        tester,
+        () => find.textContaining('Export error:').evaluate().isNotEmpty,
+      );
       await tester.pumpAndSettle();
 
       expect(find.textContaining('Export error:'), findsOneWidget);

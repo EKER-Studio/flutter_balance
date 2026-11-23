@@ -44,6 +44,19 @@ void main() {
 
   late Directory tempDir;
 
+  Future<String> waitForCrashLog(String expectedText) async {
+    final logFile = File('${tempDir.path}/$crashLogFileName');
+    final deadline = DateTime.now().add(const Duration(seconds: 5));
+    while (DateTime.now().isBefore(deadline)) {
+      if (await logFile.exists()) {
+        final content = await logFile.readAsString();
+        if (content.contains(expectedText)) return content;
+      }
+      await Future<void>.delayed(const Duration(milliseconds: 1));
+    }
+    fail('Timed out waiting for crash log containing "$expectedText"');
+  }
+
   setUp(() async {
     tempDir = await Directory.systemTemp.createTemp('bloc_observer_test_');
     PathProviderPlatform.instance = _FakePathProviderPlatform(tempDir.path);
@@ -67,12 +80,9 @@ void main() {
         final cubit = _TestCubit();
         cubit.triggerError(Exception('Cubit Error Occurred'));
 
-        await Future<void>.delayed(const Duration(milliseconds: 50));
-
-        final logFile = File('${tempDir.path}/$crashLogFileName');
-        expect(await logFile.exists(), isTrue);
-
-        final content = await logFile.readAsString();
+        final content = await waitForCrashLog(
+          'Exception: Cubit Error Occurred',
+        );
         expect(content, contains('Exception: Cubit Error Occurred'));
         expect(content, contains('Unhandled error in _TestCubit'));
         expect(content, contains('_TestCubit'));
@@ -90,10 +100,7 @@ void main() {
         final cubit = _TestCubit();
         cubit.triggerError(StateError('state failure'));
 
-        await Future<void>.delayed(const Duration(milliseconds: 50));
-
-        final content = await File('${tempDir.path}/$crashLogFileName')
-            .readAsString();
+        final content = await waitForCrashLog('Bad state: state failure');
         expect(content, contains('Bad state: state failure'));
         expect(content, contains('Unhandled error in _TestCubit'));
 
@@ -108,10 +115,9 @@ void main() {
       final bloc = _TestBloc();
       bloc.triggerError(ArgumentError('bad argument'));
 
-      await Future<void>.delayed(const Duration(milliseconds: 50));
-
-      final content = await File('${tempDir.path}/$crashLogFileName')
-          .readAsString();
+      final content = await waitForCrashLog(
+        'Invalid argument(s): bad argument',
+      );
       expect(content, contains('Invalid argument(s): bad argument'));
       expect(content, contains('Unhandled error in _TestBloc'));
 
@@ -125,10 +131,7 @@ void main() {
       final cubit = _TestCubit();
       cubit.triggerError(Object());
 
-      await Future<void>.delayed(const Duration(milliseconds: 50));
-
-      final content = await File('${tempDir.path}/$crashLogFileName')
-          .readAsString();
+      final content = await waitForCrashLog('Instance of');
       expect(content, contains('Instance of'));
       expect(content, contains('Unhandled error in _TestCubit'));
 
