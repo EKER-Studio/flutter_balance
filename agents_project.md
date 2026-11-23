@@ -65,11 +65,10 @@ The canonical local script and CI run these eight configured phases:
 7. `bash scripts/coverage.sh` — run non-visual tests and require at least 95% filtered line coverage
 8. `flutter build apk --debug` — verify Android debug compilation
 
-Golden tests run separately in CI on a macOS runner with `flutter test --tags=golden`, matching the
-platform on which the reference images were generated. The encrypted persistence E2E test is not part of
-the automatic CI gates because GitHub-hosted Linux runners cannot boot an Android emulator reliably; run it
-locally with `flutter test integration_test/encrypted_persistence_e2e_test.dart` or trigger the manual
-`Android E2E (manual)` workflow from the Actions tab.
+Golden tests and the encrypted persistence E2E test are intentionally not run in GitHub Actions. Golden
+rendering differs between macOS and Linux, and GitHub-hosted Linux runners cannot boot an Android emulator
+reliably. Run them locally on macOS with `flutter test --tags=golden` and
+`flutter test integration_test/encrypted_persistence_e2e_test.dart`.
 Release builds require all four signing secrets (`KEYSTORE_BASE64`, `KEYSTORE_PASSWORD`, `KEY_ALIAS`, and
 `KEY_PASSWORD`) before building.
 
