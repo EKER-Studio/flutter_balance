@@ -164,12 +164,12 @@ void main() {
       expect(await file.exists(), isFalse);
     });
 
-    test('swallows deletion errors (e.g. a directory at the path)', () async {
+    test('reports deletion errors without throwing', () async {
       final dir = Directory(uniquePath('dir'));
       await dir.create();
 
       // Passing a directory where a file is expected makes file.delete()
-      // throw; deleteTempFile must swallow it and complete normally.
+      // throw; deleteTempFile must report it and complete normally.
       await CsvExportService.deleteTempFile(File(dir.path));
 
       expect(await dir.exists(), isTrue);

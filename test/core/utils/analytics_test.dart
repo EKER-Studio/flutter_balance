@@ -98,8 +98,8 @@ void main() {
         // Dashboard
         await AppAnalytics.logTodayAddWeightFabClicked();
         await AppAnalytics.logTodayFirstWeightButtonClicked();
-        await AppAnalytics.logTodayEntryTap(entryId: 1, hasNote: true);
-        await AppAnalytics.logTodayEntryDelete(1);
+        await AppAnalytics.logTodayEntryTap(hasNote: true);
+        await AppAnalytics.logTodayEntryDelete();
         await AppAnalytics.logTodayBmiBadgeTapped();
         await AppAnalytics.logTodayGoalProgressBarTapped();
         await AppAnalytics.logTodaySetGoalTapped();
@@ -116,8 +116,8 @@ void main() {
         await AppAnalytics.logCalendarSwipeMonthChanged('left');
         await AppAnalytics.logCalendarDaySelected(hasEntry: true);
         await AppAnalytics.logCalendarAddMeasurementClicked();
-        await AppAnalytics.logCalendarEntryClicked(entryId: 1, hasNote: true);
-        await AppAnalytics.logCalendarEntryDeleted(1);
+        await AppAnalytics.logCalendarEntryClicked(hasNote: true);
+        await AppAnalytics.logCalendarEntryDeleted();
 
         // Statistics
         await AppAnalytics.logStatisticsAddFirstMeasurementClicked();
@@ -207,7 +207,7 @@ void main() {
           isPastDate: false,
         );
         await AppAnalytics.logDialogAddWeightCancelled();
-        await AppAnalytics.logDialogEditWeightOpened(5);
+        await AppAnalytics.logDialogEditWeightOpened();
         await AppAnalytics.logDialogEditWeightSaved(
           hasNote: true,
           dateModified: false,
@@ -218,7 +218,7 @@ void main() {
           duplicateCount: 0,
         );
         await AppAnalytics.logDialogCsvAnalysisConfirmed(10);
-        await AppAnalytics.logDialogDeleteWeightOpened(1);
+        await AppAnalytics.logDialogDeleteWeightOpened();
         await AppAnalytics.logDialogDeleteWeightCancelled();
         await AppAnalytics.logDialogLockRecoveryOpened('biometric_lockout');
         await AppAnalytics.logDialogLockRecoveryCancelled();

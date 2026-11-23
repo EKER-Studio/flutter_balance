@@ -44,9 +44,9 @@ class SummaryShareCoordinator {
 
     AppAnalytics.logStatisticsShareSummaryClicked(entryCount: entries.length);
 
-    final box = context.findRenderObject() as RenderBox?;
-    final originRect = box != null
-        ? box.localToGlobal(Offset.zero) & box.size
+    final renderObject = context.findRenderObject();
+    final originRect = renderObject is RenderBox
+        ? renderObject.localToGlobal(Offset.zero) & renderObject.size
         : null;
 
     await SharePlus.instance.share(

@@ -270,7 +270,6 @@ class CalendarDayEntriesCard extends StatelessWidget {
                                   onSelected: (value) {
                                     if (value == 'edit') {
                                       AppAnalytics.logCalendarEntryClicked(
-                                        entryId: entry.id,
                                         hasNote: entry.note != null,
                                       );
                                       final weightBloc = context
@@ -378,7 +377,7 @@ class CalendarDayEntriesCard extends StatelessWidget {
 
   Future<void> _confirmDelete(BuildContext context, int entryId) async {
     final l10n = AppLocalizations.of(context);
-    AppAnalytics.logDialogDeleteWeightOpened(entryId);
+    AppAnalytics.logDialogDeleteWeightOpened();
     final confirmed = await showDialog<bool>(
       context: context,
       builder: (dialogContext) => AlertDialog(
@@ -402,7 +401,7 @@ class CalendarDayEntriesCard extends StatelessWidget {
       ),
     );
     if (confirmed == true) {
-      AppAnalytics.logCalendarEntryDeleted(entryId);
+      AppAnalytics.logCalendarEntryDeleted();
       if (!context.mounted) return;
       context.read<WeightBloc>().add(DeleteWeight(entryId));
     } else {

@@ -450,26 +450,14 @@ class AppAnalytics {
 
   /// Logs tapping on an existing weight entry in the daily history section.
   ///
-  /// @param entryId Unique ID of the tapped entry.
   /// @param hasNote Whether the entry contains a text note.
-  static Future<void> logTodayEntryTap({
-    required int entryId,
-    required bool hasNote,
-  }) {
-    return logEvent(
-      name: 'today_entry_tap',
-      parameters: {'entry_id': entryId, 'has_note': hasNote},
-    );
+  static Future<void> logTodayEntryTap({required bool hasNote}) {
+    return logEvent(name: 'today_entry_tap', parameters: {'has_note': hasNote});
   }
 
   /// Logs deleting an entry from the today list.
-  ///
-  /// @param entryId Unique ID of the deleted entry.
-  static Future<void> logTodayEntryDelete(int entryId) {
-    return logEvent(
-      name: 'today_entry_delete_clicked',
-      parameters: {'entry_id': entryId},
-    );
+  static Future<void> logTodayEntryDelete() {
+    return logEvent(name: 'today_entry_delete_clicked');
   }
 
   /// Logs tapping on the BMI badge to open the BMI legend.
@@ -570,26 +558,17 @@ class AppAnalytics {
 
   /// Logs tapping on an existing weight entry in the calendar day list.
   ///
-  /// @param entryId Unique ID of the tapped entry.
   /// @param hasNote Whether the entry contains a text note.
-  static Future<void> logCalendarEntryClicked({
-    required int entryId,
-    required bool hasNote,
-  }) {
+  static Future<void> logCalendarEntryClicked({required bool hasNote}) {
     return logEvent(
       name: 'calendar_entry_clicked',
-      parameters: {'entry_id': entryId, 'has_note': hasNote},
+      parameters: {'has_note': hasNote},
     );
   }
 
   /// Logs deleting an entry from the calendar day details sheet.
-  ///
-  /// @param entryId Unique ID of the deleted entry.
-  static Future<void> logCalendarEntryDeleted(int entryId) {
-    return logEvent(
-      name: 'calendar_entry_deleted',
-      parameters: {'entry_id': entryId},
-    );
+  static Future<void> logCalendarEntryDeleted() {
+    return logEvent(name: 'calendar_entry_deleted');
   }
 
   /// Logs displaying the Statistics tab.
@@ -1192,13 +1171,8 @@ class AppAnalytics {
   }
 
   /// Logs opening the edit weight dialog for an existing entry.
-  ///
-  /// @param entryId Unique ID of the entry being edited.
-  static Future<void> logDialogEditWeightOpened(int entryId) {
-    return logEvent(
-      name: 'dialog_edit_weight_opened',
-      parameters: {'entry_id': entryId},
-    );
+  static Future<void> logDialogEditWeightOpened() {
+    return logEvent(name: 'dialog_edit_weight_opened');
   }
 
   /// Logs saving changes to an entry in the edit weight dialog.
@@ -1261,13 +1235,8 @@ class AppAnalytics {
   }
 
   /// Logs opening the delete weight confirmation modal.
-  ///
-  /// @param entryId Identifier of the entry targeted for deletion.
-  static Future<void> logDialogDeleteWeightOpened(int entryId) {
-    return logEvent(
-      name: 'dialog_delete_weight_opened',
-      parameters: {'entry_id': entryId},
-    );
+  static Future<void> logDialogDeleteWeightOpened() {
+    return logEvent(name: 'dialog_delete_weight_opened');
   }
 
   /// Logs dismissing or cancelling the delete weight confirmation modal.
