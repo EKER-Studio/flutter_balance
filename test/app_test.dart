@@ -14,8 +14,11 @@ import 'package:balance/core/di/injection.dart';
 import 'package:balance/core/integrations/biometrics/biometric_service.dart';
 import 'package:balance/core/integrations/health/health_service.dart';
 import 'package:balance/core/integrations/notifications/notification_service.dart';
+import 'package:balance/core/presentation/navigation/app_routes.dart';
 import 'package:balance/core/presentation/screens/app_initialization_error_screen.dart';
 import 'package:balance/core/presentation/screens/biometric_shield_screen.dart';
+import 'package:balance/features/calendar/presentation/screens/calendar_screen.dart';
+import 'package:balance/features/dashboard/presentation/screens/today_screen.dart';
 import 'package:balance/features/weight/domain/entities/weight_entry.dart';
 import 'package:balance/features/weight/domain/repositories/weight_repository.dart';
 import 'package:balance/features/settings/presentation/bloc/app_settings_bloc.dart';
@@ -293,6 +296,68 @@ void main() {
         verify(() => repository.syncRemoteEntries(any())).called(2);
 
         settingsBloc.close();
+      },
+    );
+  });
+
+  group('App notification navigation', () {
+    late AppSettingsBloc settingsBloc;
+
+    setUp(() {
+      settingsBloc = AppSettingsBloc()..add(const CompleteOnboarding());
+    });
+
+    tearDown(() {
+      NotificationService.instance.onNotificationTapped = null;
+      settingsBloc.close();
+    });
+
+    Future<void> pumpApp(WidgetTester tester) async {
+      await tester.pumpWidget(
+        BlocProvider<AppSettingsBloc>.value(
+          value: settingsBloc,
+          child: App(repositoryOverride: repository),
+        ),
+      );
+      await tester.pumpAndSettle();
+    }
+
+    testWidgets('navigates to the route carried by the notification payload', (
+      tester,
+    ) async {
+      await pumpApp(tester);
+      expect(find.byType(TodayScreen), findsOneWidget);
+
+      NotificationService.instance.onNotificationTapped!(AppRoutes.calendar);
+      await tester.pumpAndSettle();
+
+      expect(find.byType(CalendarScreen), findsOneWidget);
+    });
+
+    testWidgets('returns to today when the notification payload is empty', (
+      tester,
+    ) async {
+      await pumpApp(tester);
+
+      NotificationService.instance.onNotificationTapped!(AppRoutes.calendar);
+      await tester.pumpAndSettle();
+      expect(find.byType(CalendarScreen), findsOneWidget);
+
+      NotificationService.instance.onNotificationTapped!('');
+      await tester.pumpAndSettle();
+
+      expect(find.byType(TodayScreen), findsOneWidget);
+    });
+
+    testWidgets(
+      'falls back to today when the notification payload cannot be parsed',
+      (tester) async {
+        await pumpApp(tester);
+
+        NotificationService.instance.onNotificationTapped!('http://[invalid');
+        await tester.pumpAndSettle();
+
+        expect(find.byType(TodayScreen), findsOneWidget);
       },
     );
   });
