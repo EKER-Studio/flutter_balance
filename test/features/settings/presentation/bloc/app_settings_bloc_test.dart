@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:bloc_test/bloc_test.dart';
 
 import 'package:flutter_test/flutter_test.dart';
@@ -243,6 +245,49 @@ void main() {
         ),
       ],
       verify: (_) {
+        verify(() => mockNotificationService.cancelDailyReminder()).called(1);
+      },
+    );
+
+    blocTest<AppSettingsBloc, AppSettingsState>(
+      'serializes a rapid enable then disable so the final state stays disabled',
+      build: () =>
+          AppSettingsBloc(notificationService: mockNotificationService),
+      act: (bloc) async {
+        final permissionCompleter = Completer<bool>();
+        when(() => mockNotificationService.requestPermissions())
+            .thenAnswer((_) => permissionCompleter.future);
+
+        bloc.add(const ToggleNotifications(true));
+        await pumpEventQueue();
+        bloc.add(const ToggleNotifications(false));
+        await pumpEventQueue();
+
+        // Grant permission only after the disable event was queued. With a
+        // concurrent handler the stale grant would re-enable notifications.
+        permissionCompleter.complete(true);
+        await pumpEventQueue(times: 10);
+      },
+      expect: () => [
+        isA<AppSettingsState>().having(
+          (s) => s.notificationsEnabled,
+          'notificationsEnabled',
+          true,
+        ),
+        isA<AppSettingsState>().having(
+          (s) => s.notificationsEnabled,
+          'notificationsEnabled',
+          false,
+        ),
+      ],
+      verify: (_) {
+        verify(() => mockNotificationService.requestPermissions()).called(1);
+        verify(
+          () => mockNotificationService.scheduleDailyReminder(const (
+            hour: 8,
+            minute: 0,
+          )),
+        ).called(1);
         verify(() => mockNotificationService.cancelDailyReminder()).called(1);
       },
     );

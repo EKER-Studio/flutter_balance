@@ -10,8 +10,10 @@ import 'package:mocktail/mocktail.dart';
 import 'package:path_provider_platform_interface/path_provider_platform_interface.dart';
 import 'package:balance/app.dart';
 import 'package:balance/core/database/database_module.dart';
+import 'package:balance/core/di/injection.dart';
 import 'package:balance/core/integrations/biometrics/biometric_service.dart';
 import 'package:balance/core/integrations/health/health_service.dart';
+import 'package:balance/core/integrations/notifications/notification_service.dart';
 import 'package:balance/core/presentation/screens/app_initialization_error_screen.dart';
 import 'package:balance/core/presentation/screens/biometric_shield_screen.dart';
 import 'package:balance/features/weight/domain/entities/weight_entry.dart';
@@ -43,6 +45,10 @@ class MockWeightRepository extends Mock implements WeightRepository {}
 class MockHydratedStorage extends Mock implements HydratedStorage {}
 
 class MockHealthService extends Mock implements HealthService {}
+
+class MockNotificationService extends Mock implements NotificationService {}
+
+class MockBiometricService extends Mock implements BiometricService {}
 
 void main() {
   late MockWeightRepository repository;
@@ -414,6 +420,45 @@ void main() {
         instance.close();
       }
     }
+
+    testWidgets('re-validates health sync status during initialization', (
+      tester,
+    ) async {
+      final notificationService = MockNotificationService();
+      final biometricService = MockBiometricService();
+      final healthService = MockHealthService();
+      when(() => notificationService.initialize()).thenAnswer((_) async {});
+      when(() => biometricService.canAuthenticate())
+          .thenAnswer((_) async => false);
+      when(() => healthService.isHealthApiAvailable())
+          .thenAnswer((_) async => true);
+
+      final settingsBloc = AppSettingsBloc(
+        notificationService: notificationService,
+        healthService: healthService,
+      );
+      getIt.registerSingleton<WeightRepository>(repository);
+      getIt.registerSingleton<NotificationService>(notificationService);
+      getIt.registerSingleton<BiometricService>(biometricService);
+      addTearDown(getIt.reset);
+
+      await tester.pumpWidget(
+        BlocProvider<AppSettingsBloc>.value(
+          value: settingsBloc,
+          child: const App(),
+        ),
+      );
+      await pumpForInitialization(
+        tester,
+        () => find.text('Welcome to Balance').evaluate().isNotEmpty,
+      );
+      await tester.pumpAndSettle();
+
+      verify(() => healthService.isHealthApiAvailable()).called(1);
+      expect(find.text('Welcome to Balance'), findsOneWidget);
+
+      settingsBloc.close();
+    });
 
     testWidgets(
       'shows the error screen and retries when initialization fails',

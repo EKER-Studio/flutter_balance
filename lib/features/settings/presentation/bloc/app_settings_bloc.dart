@@ -35,7 +35,9 @@ class AppSettingsBloc extends HydratedBloc<AppSettingsEvent, AppSettingsState>
     on<UpdateWeightGoalMode>(_onUpdateWeightGoalMode);
     on<UpdateMeasurementUnit>(_onUpdateMeasurementUnit);
     on<UpdateHeight>(_onUpdateHeight);
-    on<ToggleNotifications>(_onToggleNotifications);
+    // Serialized so a rapid enable -> disable sequence cannot let the earlier
+    // permission request finish last and re-enable notifications.
+    on<ToggleNotifications>(_onToggleNotifications, transformer: sequential());
     on<UpdateNotificationTime>(
       _onUpdateNotificationTime,
       transformer: restartable(),

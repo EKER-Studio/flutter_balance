@@ -115,6 +115,12 @@ class _AppState extends State<App> {
         fatal: false,
       );
     }
+    if (mounted) {
+      // Re-validate health availability and OS permission grants at startup so
+      // revoked permissions or a missing Health Connect installation do not
+      // leave stale enabled state from the previous session.
+      context.read<AppSettingsBloc>().add(const CheckHealthSyncStatus());
+    }
 
     // 4. Biometrics — canAuthenticate() also covers OS PIN/pattern/password fallback.
     final isBiometricSupported = await biometricService.canAuthenticate();
