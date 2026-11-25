@@ -1,6 +1,6 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:balance/features/settings/presentation/bloc/app_settings_state.dart';
-import 'package:balance/l10n/app_localizations.dart';
+import 'package:balance/l10n/localizations.dart';
 
 /// A presentational text field for entering height in centimeters with validation and bounds helper.
 class MetricHeightInput extends StatelessWidget {

@@ -1,8 +1,7 @@
-import 'package:flutter/material.dart';
-import 'package:flutter_localizations/flutter_localizations.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:balance/features/dashboard/presentation/utils/daily_tip_provider.dart';
-import 'package:balance/l10n/app_localizations.dart';
+import 'package:balance/l10n/localizations.dart';
 
 void main() {
   testWidgets('DailyTipProvider returns a localized tip deterministically', (
@@ -12,12 +11,7 @@ void main() {
 
     await tester.pumpWidget(
       MaterialApp(
-        localizationsDelegates: const [
-          AppLocalizations.delegate,
-          GlobalMaterialLocalizations.delegate,
-          GlobalCupertinoLocalizations.delegate,
-          GlobalWidgetsLocalizations.delegate,
-        ],
+        localizationsDelegates: appLocalizationsDelegates,
         supportedLocales: AppLocalizations.supportedLocales,
         home: Builder(
           builder: (context) {

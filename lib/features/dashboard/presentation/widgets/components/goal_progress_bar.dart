@@ -1,9 +1,9 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:balance/core/models/measurement_unit.dart';
 import 'package:balance/core/presentation/theme/app_feedback_theme.dart';
 import 'package:balance/core/utils/unit_converter.dart';
 import 'package:balance/features/weight/domain/weight_goal_mode.dart';
-import 'package:balance/l10n/app_localizations.dart';
+import 'package:balance/l10n/localizations.dart';
 
 /// A presentational widget displaying progress toward a user-defined target weight,
 /// or an interactive prompt to set one when not configured yet.

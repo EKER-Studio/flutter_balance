@@ -1,13 +1,13 @@
 @Tags(['screenshot'])
 library;
 
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:integration_test/integration_test.dart';
 
 import 'package:balance/core/presentation/screens/app_splash_screen.dart';
 import 'package:balance/core/presentation/theme/app_theme.dart';
-import 'package:balance/l10n/app_localizations.dart';
+import 'package:balance/l10n/localizations.dart';
 
 import 'helpers/screenshot_test_helper.dart';
 
@@ -36,7 +36,7 @@ void main() {
               debugShowCheckedModeBanner: false,
               locale: locale,
               supportedLocales: AppLocalizations.supportedLocales,
-              localizationsDelegates: AppLocalizations.localizationsDelegates,
+              localizationsDelegates: appLocalizationsDelegates,
               theme: theme,
               themeMode: themeMode,
               home: ScreenshotDeviceFrame(

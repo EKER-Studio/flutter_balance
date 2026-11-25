@@ -1,6 +1,6 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:balance/core/models/measurement_unit.dart';
-import 'package:balance/l10n/app_localizations.dart';
+import 'package:balance/l10n/localizations.dart';
 
 /// A presentational input field for weight measurements with localized unit labels and error messaging.
 class WeightInputField extends StatelessWidget {

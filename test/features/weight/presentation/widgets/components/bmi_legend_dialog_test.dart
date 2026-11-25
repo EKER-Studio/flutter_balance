@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:mocktail/mocktail.dart';
@@ -13,7 +13,7 @@ import 'package:balance/features/weight/presentation/bloc/weight_bloc.dart';
 import 'package:balance/features/weight/presentation/bloc/weight_event.dart';
 import 'package:balance/features/weight/presentation/bloc/weight_state.dart';
 import 'package:balance/features/weight/presentation/widgets/components/bmi_legend_dialog.dart';
-import 'package:balance/l10n/app_localizations.dart';
+import 'package:balance/l10n/localizations.dart';
 
 class MockAppSettingsBloc extends MockBloc<AppSettingsEvent, AppSettingsState>
     implements AppSettingsBloc {}
@@ -41,7 +41,7 @@ void main() {
       BlocProvider<AppSettingsBloc>.value(
         value: mockSettingsBloc,
         child: MaterialApp(
-          localizationsDelegates: AppLocalizations.localizationsDelegates,
+          localizationsDelegates: appLocalizationsDelegates,
           home: Builder(
             builder: (context) => Scaffold(
               body: Center(
@@ -176,7 +176,7 @@ void main() {
           BlocProvider<WeightBloc>.value(value: mockWeightBloc),
         ],
         child: MaterialApp(
-          localizationsDelegates: AppLocalizations.localizationsDelegates,
+          localizationsDelegates: appLocalizationsDelegates,
           home: Builder(
             builder: (context) => Scaffold(
               body: Center(
@@ -205,7 +205,7 @@ void main() {
   ) async {
     await tester.pumpWidget(
       MaterialApp(
-        localizationsDelegates: AppLocalizations.localizationsDelegates,
+        localizationsDelegates: appLocalizationsDelegates,
         home: Builder(
           builder: (context) => Scaffold(
             body: Center(
@@ -235,7 +235,7 @@ void main() {
   ) async {
     await tester.pumpWidget(
       MaterialApp(
-        localizationsDelegates: AppLocalizations.localizationsDelegates,
+        localizationsDelegates: appLocalizationsDelegates,
         home: Builder(
           builder: (context) => Scaffold(
             body: Center(

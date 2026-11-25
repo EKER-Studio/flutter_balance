@@ -1,6 +1,6 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:balance/features/statistics/presentation/widgets/components/weight_detail_row.dart';
-import 'package:balance/l10n/app_localizations.dart';
+import 'package:balance/l10n/localizations.dart';
 
 /// A card section displaying logging streak metrics and compliance percentage
 /// in a 3-row layout identical to [WeightRangeCard].

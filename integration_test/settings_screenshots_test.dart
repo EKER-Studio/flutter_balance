@@ -1,7 +1,7 @@
 @Tags(['screenshot'])
 library;
 
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:integration_test/integration_test.dart';
@@ -26,7 +26,7 @@ import 'package:balance/features/settings/presentation/widgets/components/wipe_d
 import 'package:balance/features/weight/domain/entities/weight_entry.dart';
 import 'package:balance/features/weight/presentation/bloc/weight_bloc.dart';
 import 'package:balance/features/weight/presentation/bloc/weight_event.dart';
-import 'package:balance/l10n/app_localizations.dart';
+import 'package:balance/l10n/localizations.dart';
 
 import 'helpers/screenshot_test_helper.dart';
 
@@ -69,8 +69,7 @@ void main() {
                   debugShowCheckedModeBanner: false,
                   locale: locale,
                   supportedLocales: AppLocalizations.supportedLocales,
-                  localizationsDelegates:
-                      AppLocalizations.localizationsDelegates,
+                  localizationsDelegates: appLocalizationsDelegates,
                   theme: theme,
                   themeMode: themeMode,
                   home: ScreenshotDeviceFrame(
@@ -113,8 +112,7 @@ void main() {
                   debugShowCheckedModeBanner: false,
                   locale: locale,
                   supportedLocales: AppLocalizations.supportedLocales,
-                  localizationsDelegates:
-                      AppLocalizations.localizationsDelegates,
+                  localizationsDelegates: appLocalizationsDelegates,
                   theme: theme,
                   themeMode: themeMode,
                   home: ScreenshotDeviceFrame(
@@ -172,8 +170,7 @@ void main() {
                   debugShowCheckedModeBanner: false,
                   locale: locale,
                   supportedLocales: AppLocalizations.supportedLocales,
-                  localizationsDelegates:
-                      AppLocalizations.localizationsDelegates,
+                  localizationsDelegates: appLocalizationsDelegates,
                   theme: theme,
                   themeMode: themeMode,
                   home: ScreenshotDeviceFrame(
@@ -230,8 +227,7 @@ void main() {
                   debugShowCheckedModeBanner: false,
                   locale: locale,
                   supportedLocales: AppLocalizations.supportedLocales,
-                  localizationsDelegates:
-                      AppLocalizations.localizationsDelegates,
+                  localizationsDelegates: appLocalizationsDelegates,
                   theme: theme,
                   themeMode: themeMode,
                   home: ScreenshotDeviceFrame(
@@ -288,8 +284,7 @@ void main() {
                   debugShowCheckedModeBanner: false,
                   locale: locale,
                   supportedLocales: AppLocalizations.supportedLocales,
-                  localizationsDelegates:
-                      AppLocalizations.localizationsDelegates,
+                  localizationsDelegates: appLocalizationsDelegates,
                   theme: theme,
                   themeMode: themeMode,
                   home: ScreenshotDeviceFrame(
@@ -346,8 +341,7 @@ void main() {
                   debugShowCheckedModeBanner: false,
                   locale: locale,
                   supportedLocales: AppLocalizations.supportedLocales,
-                  localizationsDelegates:
-                      AppLocalizations.localizationsDelegates,
+                  localizationsDelegates: appLocalizationsDelegates,
                   theme: theme,
                   themeMode: themeMode,
                   home: ScreenshotDeviceFrame(
@@ -404,8 +398,7 @@ void main() {
                   debugShowCheckedModeBanner: false,
                   locale: locale,
                   supportedLocales: AppLocalizations.supportedLocales,
-                  localizationsDelegates:
-                      AppLocalizations.localizationsDelegates,
+                  localizationsDelegates: appLocalizationsDelegates,
                   theme: theme,
                   themeMode: themeMode,
                   home: ScreenshotDeviceFrame(
@@ -462,8 +455,7 @@ void main() {
                   debugShowCheckedModeBanner: false,
                   locale: locale,
                   supportedLocales: AppLocalizations.supportedLocales,
-                  localizationsDelegates:
-                      AppLocalizations.localizationsDelegates,
+                  localizationsDelegates: appLocalizationsDelegates,
                   theme: theme,
                   themeMode: themeMode,
                   home: ScreenshotDeviceFrame(
@@ -528,8 +520,7 @@ void main() {
                   debugShowCheckedModeBanner: false,
                   locale: locale,
                   supportedLocales: AppLocalizations.supportedLocales,
-                  localizationsDelegates:
-                      AppLocalizations.localizationsDelegates,
+                  localizationsDelegates: appLocalizationsDelegates,
                   theme: theme,
                   themeMode: themeMode,
                   home: ScreenshotDeviceFrame(
@@ -571,7 +562,7 @@ void main() {
                 debugShowCheckedModeBanner: false,
                 locale: locale,
                 supportedLocales: AppLocalizations.supportedLocales,
-                localizationsDelegates: AppLocalizations.localizationsDelegates,
+                localizationsDelegates: appLocalizationsDelegates,
                 theme: theme,
                 themeMode: themeMode,
                 home: ScreenshotDeviceFrame(

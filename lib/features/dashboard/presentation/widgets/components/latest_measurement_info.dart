@@ -1,7 +1,7 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:intl/intl.dart';
 import 'package:balance/core/presentation/theme/app_feedback_theme.dart';
-import 'package:balance/l10n/app_localizations.dart';
+import 'package:balance/l10n/localizations.dart';
 
 /// A presentational widget displaying the latest recorded weight and its timestamp.
 class LatestMeasurementInfo extends StatelessWidget {

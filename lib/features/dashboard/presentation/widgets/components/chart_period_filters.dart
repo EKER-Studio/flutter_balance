@@ -1,7 +1,7 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:balance/core/presentation/widgets/pill_segmented_control.dart';
 import 'package:balance/core/models/time_period.dart';
-import 'package:balance/l10n/app_localizations.dart';
+import 'package:balance/l10n/localizations.dart';
 
 /// A centered row of segmented pill buttons for selecting the chart time period.
 class ChartPeriodFilters extends StatelessWidget {

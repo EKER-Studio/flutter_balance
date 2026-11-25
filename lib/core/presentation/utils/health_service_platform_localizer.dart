@@ -1,5 +1,5 @@
 import 'package:flutter/foundation.dart';
-import 'package:balance/l10n/app_localizations.dart';
+import 'package:balance/l10n/localizations.dart';
 
 /// Localized platform-specific labels for the connected health service.
 extension HealthServicePlatformX on TargetPlatform {

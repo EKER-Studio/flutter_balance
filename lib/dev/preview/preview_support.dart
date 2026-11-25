@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:balance/core/presentation/theme/app_theme.dart';
 import 'package:balance/features/settings/presentation/bloc/app_settings_bloc.dart';
@@ -7,7 +7,7 @@ import 'package:balance/features/settings/presentation/bloc/app_settings_state.d
 import 'package:balance/features/weight/presentation/bloc/weight_bloc.dart';
 import 'package:balance/features/weight/presentation/bloc/weight_event.dart';
 import 'package:balance/features/weight/presentation/bloc/weight_state.dart';
-import 'package:balance/l10n/app_localizations.dart';
+import 'package:balance/l10n/localizations.dart';
 
 /// Wraps a preview in the application's light theme and English localization.
 Widget lightPreviewWrapper(Widget child) => _previewApp(child, ThemeMode.light);
@@ -20,7 +20,7 @@ Widget _previewApp(Widget child, ThemeMode themeMode) => MaterialApp(
   darkTheme: AppTheme.darkTheme,
   themeMode: themeMode,
   locale: const Locale('en'),
-  localizationsDelegates: AppLocalizations.localizationsDelegates,
+  localizationsDelegates: appLocalizationsDelegates,
   supportedLocales: AppLocalizations.supportedLocales,
   home: child,
 );

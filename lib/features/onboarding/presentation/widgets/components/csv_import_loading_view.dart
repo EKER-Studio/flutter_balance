@@ -1,5 +1,5 @@
-import 'package:flutter/material.dart';
-import 'package:balance/l10n/app_localizations.dart';
+import 'package:material_ui/material_ui.dart';
+import 'package:balance/l10n/localizations.dart';
 
 /// A presentational widget displaying a progress spinner during CSV parsing.
 class CsvImportLoadingView extends StatelessWidget {

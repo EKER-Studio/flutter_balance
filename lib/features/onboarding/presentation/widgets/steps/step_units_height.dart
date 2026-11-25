@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:balance/core/models/measurement_unit.dart';
 import 'package:balance/features/onboarding/presentation/widgets/components/onboarding_step_layout.dart';
 import 'package:balance/core/utils/analytics.dart';
@@ -7,7 +7,7 @@ import 'package:balance/features/onboarding/presentation/widgets/components/impe
 import 'package:balance/features/onboarding/presentation/widgets/components/metric_height_input.dart';
 import 'package:balance/features/onboarding/presentation/widgets/components/onboarding_unit_selector.dart';
 import 'package:balance/features/settings/presentation/bloc/app_settings_state.dart';
-import 'package:balance/l10n/app_localizations.dart';
+import 'package:balance/l10n/localizations.dart';
 
 /// Form widget for Step 1 of the onboarding wizard: choosing a unit system
 /// and entering the user's height.

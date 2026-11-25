@@ -1,5 +1,5 @@
 import 'package:balance/features/statistics/domain/entities/milestone.dart';
-import 'package:balance/l10n/app_localizations.dart';
+import 'package:balance/l10n/localizations.dart';
 
 /// Extension providing localized strings for [MilestoneType].
 extension MilestoneTypeLocalizer on MilestoneType {

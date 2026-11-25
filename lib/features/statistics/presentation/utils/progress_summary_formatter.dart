@@ -7,7 +7,7 @@ import 'package:balance/features/statistics/domain/services/pace_calculator.dart
 import 'package:balance/features/weight/domain/bmi_category.dart';
 import 'package:balance/features/weight/domain/entities/weight_entry.dart';
 import 'package:balance/features/weight/presentation/utils/bmi_category_localizer.dart';
-import 'package:balance/l10n/app_localizations.dart';
+import 'package:balance/l10n/localizations.dart';
 
 /// Helper formatting a rich, human-readable, and motivational shareable progress summary text.
 class ProgressSummaryFormatter {

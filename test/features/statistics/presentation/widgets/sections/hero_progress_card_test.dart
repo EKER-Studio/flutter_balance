@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:mocktail/mocktail.dart';
 import 'package:balance/core/integrations/analytics/analytics_service.dart';
@@ -7,7 +7,7 @@ import 'package:balance/core/utils/analytics.dart';
 import 'package:balance/features/statistics/presentation/widgets/sections/hero_progress_card.dart';
 import 'package:balance/features/weight/domain/entities/weight_entry.dart';
 import 'package:balance/features/weight/domain/weight_goal_mode.dart';
-import 'package:balance/l10n/app_localizations.dart';
+import 'package:balance/l10n/localizations.dart';
 
 class MockAnalyticsService extends Mock implements AnalyticsService {}
 
@@ -31,7 +31,7 @@ void main() {
   Future<void> pumpWithL10n(WidgetTester tester, Widget child) async {
     await tester.pumpWidget(
       MaterialApp(
-        localizationsDelegates: AppLocalizations.localizationsDelegates,
+        localizationsDelegates: appLocalizationsDelegates,
         supportedLocales: AppLocalizations.supportedLocales,
         home: Scaffold(body: child),
       ),

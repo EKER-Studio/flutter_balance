@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:hydrated_bloc/hydrated_bloc.dart';
@@ -6,7 +6,7 @@ import 'package:mocktail/mocktail.dart';
 import 'package:balance/core/models/measurement_unit.dart';
 import 'package:balance/features/settings/presentation/bloc/app_settings_bloc.dart';
 import 'package:balance/features/weight/domain/weight_goal_mode.dart';
-import 'package:balance/l10n/app_localizations.dart';
+import 'package:balance/l10n/localizations.dart';
 import 'package:balance/features/onboarding/presentation/widgets/steps/step_initial_weight.dart';
 import 'package:balance/features/onboarding/presentation/widgets/steps/step_privacy_telemetry.dart';
 import 'package:balance/features/onboarding/presentation/widgets/steps/step_target_weight.dart';
@@ -32,7 +32,7 @@ void main() {
 
   Widget buildApp(Widget child, {AppSettingsBloc? customSettingsBloc}) {
     final app = MaterialApp(
-      localizationsDelegates: AppLocalizations.localizationsDelegates,
+      localizationsDelegates: appLocalizationsDelegates,
       supportedLocales: AppLocalizations.supportedLocales,
       home: Scaffold(body: child),
     );

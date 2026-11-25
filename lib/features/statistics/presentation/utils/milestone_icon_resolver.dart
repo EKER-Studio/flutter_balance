@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:balance/features/statistics/domain/entities/milestone.dart';
 
 /// Maps a [MilestoneType] to its visual [IconData] representation.

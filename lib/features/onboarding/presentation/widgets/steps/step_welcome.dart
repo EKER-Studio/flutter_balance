@@ -1,7 +1,7 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:balance/features/onboarding/presentation/widgets/components/onboarding_step_layout.dart';
 import 'package:balance/features/onboarding/presentation/widgets/components/welcome_feature_card.dart';
-import 'package:balance/l10n/app_localizations.dart';
+import 'package:balance/l10n/localizations.dart';
 
 /// Welcome/landing step displayed as the very first screen of the onboarding
 /// wizard. Sets user expectations and resolves initial keyboard focus issues

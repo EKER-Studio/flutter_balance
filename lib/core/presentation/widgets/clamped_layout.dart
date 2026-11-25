@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 /// A responsive layout helper that clamps its [child] to a maximum width and centers it horizontally.
 class ClampedLayout extends StatelessWidget {

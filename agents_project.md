@@ -78,11 +78,12 @@ Once all applicable steps are green and the Resource Lifecycle checklist above i
 Git & Version Control (autonomous commit is enabled for this repo, since this file exists).
 
 ### SDK & Dependency Upgrade Notes
-- **Material UI migration:** Flutter 3.47+ deprecates `package:flutter/material.dart` in favour of
-  `package:material_ui/material_ui.dart`. The migration must replace every Material import, the
-  `flutter_localizations` delegates, and the generated localization imports in one change because
-  `material_ui`, `cupertino_ui`, and the legacy Flutter libraries expose distinct types. Until then,
-  `analysis_options.yaml` keeps `deprecated_member_use: ignore`; remove that suppression in the same change.
+- **Material UI packages:** Flutter 3.47+ splits the Material and Cupertino widget libraries into the
+  `material_ui` and `cupertino_ui` packages. This project imports `package:material_ui/material_ui.dart`
+  everywhere and keeps the Material, Cupertino, and widgets localization delegates together in
+  `lib/l10n/localizations.dart`, which re-exports the generated `AppLocalizations`. Do not import
+  `package:flutter/material.dart` or use the legacy `flutter_localizations` Material/Cupertino delegates;
+  mixing the two type hierarchies breaks theming, navigation, and golden rendering.
 - **Built-in Kotlin (KGP warning):** Android builds warn that `health` 13.3.2 and `home_widget` apply the
   Kotlin Gradle Plugin because `android/gradle.properties` sets `android.builtInKotlin=false` and
   `android.newDsl=false`. `health` 14.0.0 is built-in-Kotlin-ready and already requires compileSdk 37 / AGP

@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter/widget_previews.dart';
 import 'package:balance/dev/preview/fixtures/dashboard_preview_fixtures.dart';

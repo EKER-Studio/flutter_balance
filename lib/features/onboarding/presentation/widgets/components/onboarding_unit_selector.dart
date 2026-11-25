@@ -1,7 +1,7 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:balance/core/models/measurement_unit.dart';
 import 'package:balance/core/presentation/widgets/pill_segmented_control.dart';
-import 'package:balance/l10n/app_localizations.dart';
+import 'package:balance/l10n/localizations.dart';
 
 /// A presentational segmented control pill selector for choosing between metric and imperial unit systems.
 class OnboardingUnitSelector extends StatelessWidget {

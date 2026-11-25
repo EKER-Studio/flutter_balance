@@ -1,9 +1,9 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:balance/core/utils/analytics.dart';
 import 'package:balance/features/statistics/domain/entities/milestone.dart';
 import 'package:balance/features/statistics/presentation/widgets/components/milestone_badge.dart';
 import 'package:balance/features/statistics/presentation/widgets/components/milestones_gallery_sheet.dart';
-import 'package:balance/l10n/app_localizations.dart';
+import 'package:balance/l10n/localizations.dart';
 
 /// A card displaying the user's milestone achievements and progress.
 class MilestonesCard extends StatelessWidget {

@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:balance/core/presentation/theme/app_layout_tokens.dart';
 
 /// Reusable Material 3 shimmer loading skeleton widget for the Today screen layout.

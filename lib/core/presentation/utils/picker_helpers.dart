@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 /// Displays a platform-safe time picker dialog resilient to landscape layout overflows.
 ///

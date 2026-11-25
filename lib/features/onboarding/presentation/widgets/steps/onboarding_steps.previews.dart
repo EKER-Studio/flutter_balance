@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter/widget_previews.dart';
 import 'package:balance/core/models/measurement_unit.dart';
 import 'package:balance/features/onboarding/presentation/widgets/steps/step_initial_weight.dart';

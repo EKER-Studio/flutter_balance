@@ -1,11 +1,11 @@
 import 'dart:collection';
 
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:package_info_plus/package_info_plus.dart';
 import 'package:balance/core/utils/crash_reporter.dart';
-import 'package:balance/l10n/app_localizations.dart';
+import 'package:balance/l10n/localizations.dart';
 import 'package:balance/features/settings/presentation/widgets/sections/help_section.dart';
 
 /// Outcome queued for the next `launch` call on [FakeUrlLauncherChannel].
@@ -74,7 +74,7 @@ void main() {
   Future<void> pumpWithL10n(WidgetTester tester, Widget child) async {
     await tester.pumpWidget(
       MaterialApp(
-        localizationsDelegates: AppLocalizations.localizationsDelegates,
+        localizationsDelegates: appLocalizationsDelegates,
         supportedLocales: AppLocalizations.supportedLocales,
         home: Scaffold(body: SingleChildScrollView(child: child)),
       ),

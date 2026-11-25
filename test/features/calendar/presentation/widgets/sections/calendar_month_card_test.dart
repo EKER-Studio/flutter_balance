@@ -1,6 +1,6 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:balance/l10n/app_localizations.dart';
+import 'package:balance/l10n/localizations.dart';
 import 'package:balance/features/calendar/presentation/widgets/sections/calendar_month_card.dart';
 import 'package:balance/features/calendar/presentation/widgets/components/calendar_grid.dart';
 import 'package:balance/features/settings/presentation/bloc/first_day_of_week.dart';
@@ -29,7 +29,7 @@ void main() {
     }) {
       return MaterialApp(
         locale: locale,
-        localizationsDelegates: AppLocalizations.localizationsDelegates,
+        localizationsDelegates: appLocalizationsDelegates,
         supportedLocales: AppLocalizations.supportedLocales,
         home: Scaffold(
           body: CalendarMonthCard(

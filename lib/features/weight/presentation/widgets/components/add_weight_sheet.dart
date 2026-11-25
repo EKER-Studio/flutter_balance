@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:balance/core/models/measurement_unit.dart';
 import 'package:balance/core/presentation/utils/picker_helpers.dart';
@@ -10,7 +10,7 @@ import 'package:balance/features/weight/presentation/bloc/weight_bloc.dart';
 import 'package:balance/features/weight/presentation/bloc/weight_event.dart';
 import 'package:balance/features/weight/presentation/widgets/components/date_time_picker_row.dart';
 import 'package:balance/features/weight/presentation/widgets/components/weight_input_field.dart';
-import 'package:balance/l10n/app_localizations.dart';
+import 'package:balance/l10n/localizations.dart';
 
 /// A modal bottom sheet form for adding or editing a weight measurement.
 ///

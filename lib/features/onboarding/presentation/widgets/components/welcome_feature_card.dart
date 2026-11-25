@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 /// A presentational card highlighting an onboarding feature with an icon and title.
 class WelcomeFeatureCard extends StatelessWidget {

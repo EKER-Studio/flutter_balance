@@ -4,7 +4,7 @@ import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:local_auth_platform_interface/local_auth_platform_interface.dart';
 import 'package:balance/core/integrations/biometrics/biometric_service.dart';
-import 'package:balance/l10n/app_localizations.dart';
+import 'package:balance/l10n/localizations.dart';
 
 /// Test double for [LocalAuthPlatform] that inherits the platform token via
 /// `extends`, so [LocalAuthPlatform.instance] accepts it.

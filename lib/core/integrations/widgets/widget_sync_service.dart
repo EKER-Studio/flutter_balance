@@ -7,7 +7,7 @@ import 'package:balance/core/presentation/theme/app_theme_mode.dart';
 import 'package:balance/features/weight/domain/weight_goal_mode.dart';
 import 'package:balance/features/weight/domain/bmi_category.dart';
 import 'package:balance/features/weight/domain/entities/weight_entry.dart';
-import 'package:balance/l10n/app_localizations.dart';
+import 'package:balance/l10n/localizations.dart';
 
 /// A service that synchronizes the user's latest weight data and goal progression
 /// with native home screen widgets on iOS (WidgetKit) and Android (AppWidgetProvider).

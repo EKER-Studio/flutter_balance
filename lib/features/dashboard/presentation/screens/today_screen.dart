@@ -1,6 +1,6 @@
 import 'dart:async';
 
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:balance/core/presentation/navigation/app_routes.dart';
 import 'package:balance/core/presentation/utils/app_snackbar.dart';
@@ -16,7 +16,7 @@ import 'package:balance/features/weight/presentation/bloc/weight_event.dart';
 import 'package:balance/features/weight/presentation/bloc/weight_state.dart';
 import 'package:balance/features/weight/presentation/utils/weight_error_localizer.dart';
 import 'package:balance/features/weight/presentation/widgets/components/add_weight_sheet.dart';
-import 'package:balance/l10n/app_localizations.dart';
+import 'package:balance/l10n/localizations.dart';
 
 /// A screen displaying the daily summary, BMI, goal progress, and weight trend.
 class TodayScreen extends StatefulWidget {

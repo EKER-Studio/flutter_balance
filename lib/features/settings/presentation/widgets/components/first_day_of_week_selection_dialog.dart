@@ -1,7 +1,7 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:balance/features/settings/presentation/bloc/first_day_of_week.dart';
 import 'package:balance/features/settings/presentation/utils/first_day_of_week_localizer.dart';
-import 'package:balance/l10n/app_localizations.dart';
+import 'package:balance/l10n/localizations.dart';
 
 /// A dialog for choosing the calendar first day of week.
 class FirstDayOfWeekSelectionDialog extends StatelessWidget {

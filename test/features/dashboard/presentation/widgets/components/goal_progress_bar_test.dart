@@ -1,9 +1,9 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:balance/core/models/measurement_unit.dart';
 import 'package:balance/features/dashboard/presentation/widgets/components/goal_progress_bar.dart';
 import 'package:balance/features/weight/domain/weight_goal_mode.dart';
-import 'package:balance/l10n/app_localizations.dart';
+import 'package:balance/l10n/localizations.dart';
 
 void main() {
   /// Pumps [child] inside a [MaterialApp] with the app's localization delegates
@@ -12,7 +12,7 @@ void main() {
   Future<void> pumpWithL10n(WidgetTester tester, Widget child) async {
     await tester.pumpWidget(
       MaterialApp(
-        localizationsDelegates: AppLocalizations.localizationsDelegates,
+        localizationsDelegates: appLocalizationsDelegates,
         supportedLocales: AppLocalizations.supportedLocales,
         home: Scaffold(body: child),
       ),

@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:balance/core/utils/analytics.dart';
 import 'package:balance/features/calendar/presentation/widgets/components/calendar_grid.dart';
 import 'package:balance/features/calendar/presentation/widgets/components/calendar_month_header.dart';

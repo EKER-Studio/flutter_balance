@@ -1,11 +1,11 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:balance/core/presentation/theme/app_layout_tokens.dart';
 import 'package:balance/core/presentation/theme/app_theme.dart';
 import 'package:balance/core/presentation/widgets/clamped_layout.dart';
 import 'package:balance/features/settings/presentation/screens/privacy_policy_screen.dart';
-import 'package:balance/l10n/app_localizations.dart';
+import 'package:balance/l10n/localizations.dart';
 
 const MethodChannel _urlLauncherChannel = MethodChannel(
   'plugins.flutter.io/url_launcher',
@@ -15,7 +15,7 @@ void main() {
   Widget createTestWidget({Locale locale = const Locale('en')}) {
     return MaterialApp(
       locale: locale,
-      localizationsDelegates: AppLocalizations.localizationsDelegates,
+      localizationsDelegates: appLocalizationsDelegates,
       supportedLocales: AppLocalizations.supportedLocales,
       home: const PrivacyPolicyScreen(),
     );
@@ -164,7 +164,7 @@ void main() {
     await tester.pumpWidget(
       MaterialApp(
         theme: AppTheme.darkTheme,
-        localizationsDelegates: AppLocalizations.localizationsDelegates,
+        localizationsDelegates: appLocalizationsDelegates,
         supportedLocales: AppLocalizations.supportedLocales,
         home: const PrivacyPolicyScreen(),
       ),

@@ -95,6 +95,7 @@ lib/
 | Category | Package | Purpose |
 |----------|---------|---------|
 | **Framework** | Flutter 3.50.0 | Cross-platform UI framework |
+| **UI Libraries** | material_ui, cupertino_ui | Material and Cupertino widget libraries split out of the Flutter SDK |
 | **State Management** | flutter_bloc, hydrated_bloc | BLoC pattern with automated JSON hydration |
 | **Dependency Injection** | get_it, injectable | Service locator and compile-time dependency injection |
 | **Routing & Navigation** | go_router | Declarative routing, stateful nested shells, deep linking, and reactive guards |

@@ -1,11 +1,11 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:balance/features/weight/domain/entities/weight_entry.dart';
 import 'package:balance/features/weight/domain/weight_goal_mode.dart';
 import 'package:balance/features/settings/presentation/bloc/first_day_of_week.dart';
 import 'package:balance/features/calendar/presentation/widgets/components/calendar_grid.dart';
 import 'package:balance/features/calendar/presentation/widgets/components/calendar_day_cell.dart';
-import 'package:balance/l10n/app_localizations.dart';
+import 'package:balance/l10n/localizations.dart';
 
 void main() {
   /// Pumps [child] inside a [MaterialApp] with the app's localization delegates
@@ -13,7 +13,7 @@ void main() {
   Future<void> pumpGrid(WidgetTester tester, Widget child) async {
     await tester.pumpWidget(
       MaterialApp(
-        localizationsDelegates: AppLocalizations.localizationsDelegates,
+        localizationsDelegates: appLocalizationsDelegates,
         supportedLocales: AppLocalizations.supportedLocales,
         home: Scaffold(body: child),
       ),

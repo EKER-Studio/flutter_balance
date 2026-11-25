@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 /// Loading placeholder that mirrors the calendar layout with a repeating
 /// shimmer animation while weight data is being fetched.

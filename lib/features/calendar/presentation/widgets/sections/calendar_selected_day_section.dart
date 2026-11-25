@@ -1,10 +1,10 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:intl/intl.dart';
 import 'package:balance/core/models/measurement_unit.dart';
 import 'package:balance/features/calendar/presentation/widgets/components/calendar_day_empty_card.dart';
 import 'package:balance/features/calendar/presentation/widgets/components/calendar_day_entries_card.dart';
 import 'package:balance/features/weight/domain/entities/weight_entry.dart';
-import 'package:balance/l10n/app_localizations.dart';
+import 'package:balance/l10n/localizations.dart';
 
 /// A section displaying the selected day's header summary and its weight entry list or empty placeholder.
 class CalendarSelectedDaySection extends StatelessWidget {

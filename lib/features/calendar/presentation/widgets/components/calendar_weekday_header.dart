@@ -1,5 +1,5 @@
 import 'package:balance/features/settings/presentation/bloc/first_day_of_week.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:intl/intl.dart';
 
 /// Renders seven abbreviated weekday labels starting with the configured first day,

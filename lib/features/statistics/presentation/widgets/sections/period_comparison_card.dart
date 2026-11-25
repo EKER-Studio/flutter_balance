@@ -1,11 +1,11 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:balance/core/models/measurement_unit.dart';
 import 'package:balance/core/utils/analytics.dart';
 import 'package:balance/core/utils/unit_converter.dart';
 import 'package:balance/features/statistics/domain/entities/period_comparison.dart';
 import 'package:balance/features/statistics/domain/services/period_comparison_calculator.dart';
 import 'package:balance/features/weight/domain/entities/weight_entry.dart';
-import 'package:balance/l10n/app_localizations.dart';
+import 'package:balance/l10n/localizations.dart';
 
 /// A card widget presenting a comparative analysis between rolling time windows.
 class PeriodComparisonCard extends StatefulWidget {

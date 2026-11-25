@@ -1,6 +1,6 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:balance/core/utils/analytics.dart';
-import 'package:balance/l10n/app_localizations.dart';
+import 'package:balance/l10n/localizations.dart';
 
 /// A dialog for choosing the time window (in days) used for weekly pace calculations.
 class PaceWindowSelectionDialog extends StatelessWidget {

@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter/widget_previews.dart';
 import 'package:balance/dev/preview/preview_support.dart';
 import 'package:balance/features/settings/presentation/screens/privacy_policy_screen.dart';

@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 /// A presentational row widget displaying a weight statistic with an icon, title, date subtitle, and value.
 class WeightDetailRow extends StatelessWidget {

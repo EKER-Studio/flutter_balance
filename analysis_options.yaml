@@ -30,14 +30,6 @@ analyzer:
     unused_import: error
     unused_local_variable: warning
     dead_code: warning
-    # Flutter 3.47+ deprecates package:flutter/material.dart in favour of
-    # package:material_ui/material_ui.dart. The migration is app-wide: it must
-    # cover every Material import, the generated localizations, and the
-    # flutter_localizations delegates together, because the two libraries expose
-    # distinct types. Until that migration is scheduled, this suppression keeps
-    # the analyzer usable; it also hides unrelated deprecations, so remove it as
-    # soon as the Material migration lands. See agents_project.md.
-    deprecated_member_use: ignore
 
 linter:
   rules:

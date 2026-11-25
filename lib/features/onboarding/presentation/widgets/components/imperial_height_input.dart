@@ -1,5 +1,5 @@
-import 'package:flutter/material.dart';
-import 'package:balance/l10n/app_localizations.dart';
+import 'package:material_ui/material_ui.dart';
+import 'package:balance/l10n/localizations.dart';
 
 /// A presentational row with dual text fields for entering height in feet and inches.
 class ImperialHeightInput extends StatelessWidget {

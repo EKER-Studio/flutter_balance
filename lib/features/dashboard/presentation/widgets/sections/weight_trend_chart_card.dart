@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:go_router/go_router.dart';
 import 'package:balance/core/models/measurement_unit.dart';
 import 'package:balance/core/presentation/navigation/app_routes.dart';
@@ -8,7 +8,7 @@ import 'package:balance/features/dashboard/presentation/widgets/components/weigh
 import 'package:balance/features/dashboard/presentation/widgets/components/weight_line_chart.dart';
 import 'package:balance/features/weight/domain/entities/weight_entry.dart';
 import 'package:balance/core/models/time_period.dart';
-import 'package:balance/l10n/app_localizations.dart';
+import 'package:balance/l10n/localizations.dart';
 
 /// A card section displaying the weight trend line chart, period filter, and delta chip.
 class WeightTrendChartCard extends StatelessWidget {

@@ -1,10 +1,10 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:balance/features/settings/presentation/utils/first_day_of_week_localizer.dart';
 import 'package:balance/core/presentation/utils/app_theme_mode_localizer.dart';
 import 'package:balance/core/utils/analytics.dart';
 import 'package:balance/features/settings/presentation/bloc/app_settings_state.dart';
 import 'package:balance/features/weight/presentation/utils/measurement_unit_localizer.dart';
-import 'package:balance/l10n/app_localizations.dart';
+import 'package:balance/l10n/localizations.dart';
 import 'package:balance/features/settings/presentation/widgets/components/custom_settings_tile.dart';
 import 'package:balance/features/settings/presentation/widgets/components/custom_settings_toggle.dart';
 

@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:balance/core/presentation/theme/app_layout_tokens.dart';
 import 'package:balance/features/settings/presentation/bloc/app_settings_state.dart';
 import 'package:balance/features/settings/presentation/widgets/sections/application_section.dart';
@@ -8,7 +8,7 @@ import 'package:balance/features/settings/presentation/widgets/sections/integrat
 import 'package:balance/features/settings/presentation/widgets/sections/privacy_security_section.dart';
 import 'package:balance/features/settings/presentation/widgets/sections/profile_section.dart';
 import 'package:balance/features/settings/presentation/widgets/components/section_header.dart';
-import 'package:balance/l10n/app_localizations.dart';
+import 'package:balance/l10n/localizations.dart';
 
 /// A responsive layout section that arranges settings sections in two columns on wide viewports or a single column on mobile.
 class SettingsSectionsLayout extends StatelessWidget {

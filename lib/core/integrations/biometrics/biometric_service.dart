@@ -8,7 +8,7 @@ import 'package:local_auth_darwin/local_auth_darwin.dart';
 import 'package:balance/core/utils/app_log.dart';
 import 'package:balance/core/utils/crash_reporter.dart';
 import 'package:local_auth_platform_interface/local_auth_platform_interface.dart';
-import 'package:balance/l10n/app_localizations.dart';
+import 'package:balance/l10n/localizations.dart';
 
 /// Represents the outcome of a biometric authentication attempt.
 enum BiometricAuthResult {

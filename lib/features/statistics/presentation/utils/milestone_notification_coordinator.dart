@@ -4,7 +4,7 @@ import 'package:balance/features/statistics/domain/entities/milestone.dart';
 import 'package:balance/features/statistics/domain/services/milestone_calculator.dart';
 import 'package:balance/features/statistics/presentation/utils/milestone_localizer.dart';
 import 'package:balance/features/weight/domain/entities/weight_entry.dart';
-import 'package:balance/l10n/app_localizations.dart';
+import 'package:balance/l10n/localizations.dart';
 
 /// Coordinates milestone evaluations and triggers system notifications when new achievements are unlocked.
 class MilestoneNotificationCoordinator {

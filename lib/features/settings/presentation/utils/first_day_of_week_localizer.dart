@@ -1,5 +1,5 @@
 import 'package:balance/features/settings/presentation/bloc/first_day_of_week.dart';
-import 'package:balance/l10n/app_localizations.dart';
+import 'package:balance/l10n/localizations.dart';
 
 /// Extension to provide localized names for [FirstDayOfWeek].
 extension FirstDayOfWeekLocalizer on FirstDayOfWeek {

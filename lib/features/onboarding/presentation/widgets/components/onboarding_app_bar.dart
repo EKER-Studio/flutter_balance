@@ -1,5 +1,5 @@
-import 'package:flutter/material.dart';
-import 'package:balance/l10n/app_localizations.dart';
+import 'package:material_ui/material_ui.dart';
+import 'package:balance/l10n/localizations.dart';
 
 /// A presentational app bar for the onboarding wizard displaying a step counter and linear progress indicator.
 class OnboardingAppBar extends StatelessWidget implements PreferredSizeWidget {

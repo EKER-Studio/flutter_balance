@@ -1,5 +1,5 @@
 import 'package:balance/core/models/measurement_unit.dart';
-import 'package:balance/l10n/app_localizations.dart';
+import 'package:balance/l10n/localizations.dart';
 
 /// An extension providing localized labels for [MeasurementUnit].
 extension MeasurementUnitX on MeasurementUnit {

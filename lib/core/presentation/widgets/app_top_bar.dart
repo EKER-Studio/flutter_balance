@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:balance/core/presentation/theme/app_layout_tokens.dart';
 
 /// A reusable Material 3 top app bar for main navigation screens.

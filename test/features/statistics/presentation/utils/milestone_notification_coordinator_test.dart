@@ -10,7 +10,7 @@ import 'package:balance/features/weight/domain/weight_goal_mode.dart';
 import 'package:balance/features/statistics/domain/entities/milestone.dart';
 import 'package:balance/features/statistics/presentation/utils/milestone_notification_coordinator.dart';
 import 'package:balance/features/weight/domain/entities/weight_entry.dart';
-import 'package:balance/l10n/app_localizations.dart';
+import 'package:balance/l10n/localizations.dart';
 import 'package:balance/l10n/app_localizations_en.dart';
 
 class FakeNotificationChannel {

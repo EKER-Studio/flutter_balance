@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:balance/core/integrations/csv/csv_import_service.dart';
 import 'package:balance/core/models/measurement_unit.dart';

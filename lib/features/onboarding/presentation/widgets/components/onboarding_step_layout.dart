@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:balance/core/presentation/widgets/clamped_layout.dart';
 
 /// A generic responsive layout container for onboarding wizard steps.

@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:balance/core/utils/analytics.dart';
 import 'package:balance/features/dashboard/presentation/utils/daily_tip_provider.dart';
 
