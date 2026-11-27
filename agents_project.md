@@ -68,7 +68,9 @@ The canonical local script and CI run these eight configured phases:
 Golden tests and the encrypted persistence E2E test are intentionally not run in GitHub Actions. Golden
 rendering differs between macOS and Linux, and GitHub-hosted Linux runners cannot boot an Android emulator
 reliably. Run them locally on macOS with `flutter test --tags=golden` and
-`flutter test integration_test/encrypted_persistence_e2e_test.dart`.
+`flutter test integration_test/encrypted_persistence_e2e_test.dart`. The iOS debug compile check is also
+local-only: this repository's GitHub Actions setup only provides Linux runners, so run
+`flutter build ios --debug --no-codesign` on a Mac instead.
 Release builds require all four signing secrets (`KEYSTORE_BASE64`, `KEYSTORE_PASSWORD`, `KEY_ALIAS`, and
 `KEY_PASSWORD`) before building.
 

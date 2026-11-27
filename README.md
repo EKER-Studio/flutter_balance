@@ -233,6 +233,8 @@ flutter test --exclude-tags golden,screenshot
 
 Golden tests and the encrypted persistence E2E test are not run in CI. Golden rendering is platform-dependent, and the E2E test needs a bootable Android emulator; run both locally on macOS with `flutter test --tags=golden` and `flutter test integration_test/encrypted_persistence_e2e_test.dart`.
 
+The iOS debug compile check is also local-only because this repository's GitHub Actions setup only provides Linux runners. Verify it on a Mac with `flutter build ios --debug --no-codesign`.
+
 ### Screenshots
 
 Generate localized screenshots for Play Store (10 locales × 2 themes):
