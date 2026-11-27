@@ -4,22 +4,26 @@
 
     <!-- Widget Card Colors (Matches AppTheme darkColorScheme) -->
     <color name="widget_card_bg">#191C20</color>
-    <color name="widget_card_border">#2E3239</color>
+    <color name="widget_card_border">#26292F</color>
 
     <color name="widget_primary">#ADC6FF</color>
     <color name="widget_text_primary">#E2E2E9</color>
-    <color name="widget_text_secondary">#8E9099</color>
+    <color name="widget_text_secondary">#C4C6D0</color>
     <color name="widget_track">#33353A</color>
 
     <!-- Chip / Status Colors -->
-    <color name="widget_goal_green">#7CDA85</color>
+    <color name="widget_goal_green">#7CE38B</color>
     <color name="widget_chip_loss_bg">#14291E</color>
     <color name="widget_chip_loss_fg">#7CE38B</color>
-    <color name="widget_chip_gain_bg">#382819</color>
-    <color name="widget_chip_gain_fg">#FDBA74</color>
+    <color name="widget_chip_gain_bg">#2A200B</color>
+    <color name="widget_chip_gain_fg">#FFD56B</color>
+
+    <!-- Action Button Colors -->
+    <color name="widget_action_bg">#0044A5</color>
+    <color name="widget_action_border">#59ADC6FF</color>
 
     <!-- BMI Badge Colors -->
     <color name="widget_bmi_bg">#2A200B</color>
-    <color name="widget_bmi_border">#594100</color>
+    <color name="widget_bmi_border">#59FFD56B</color>
     <color name="widget_bmi_fg">#FFD56B</color>
 </resources>

@@ -30,7 +30,7 @@
                 android:maxLines="1"
                 android:singleLine="true"
                 android:text="Ostatni pomiar"
-                android:textColor="#44474F"
+                android:textColor="@color/widget_text_secondary"
                 android:textSize="11sp"
                 android:textStyle="bold" />
 
@@ -53,7 +53,7 @@
                         android:maxLines="1"
                         android:singleLine="true"
                         android:text="--"
-                        android:textColor="#005BDE"
+                        android:textColor="@color/widget_primary"
                         android:textSize="26sp"
                         android:textStyle="bold" />
 
@@ -65,7 +65,7 @@
                         android:maxLines="1"
                         android:singleLine="true"
                         android:text="kg"
-                        android:textColor="#44474F"
+                        android:textColor="@color/widget_text_secondary"
                         android:textSize="12sp"
                         android:textStyle="bold" />
                 </LinearLayout>
@@ -91,7 +91,7 @@
         android:layout_height="match_parent"
         android:gravity="center"
         android:text="Brak pomiarów\nDotknij, aby dodać"
-        android:textColor="#44474F"
+        android:textColor="@color/widget_text_secondary"
         android:textSize="12sp"
         android:visibility="gone" />
 

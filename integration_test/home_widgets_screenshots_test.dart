@@ -5,6 +5,7 @@ import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:integration_test/integration_test.dart';
 
+import 'package:balance/core/presentation/theme/app_feedback_theme.dart';
 import 'package:balance/core/presentation/theme/app_theme.dart';
 import 'package:balance/features/weight/domain/bmi_category.dart';
 import 'package:balance/features/weight/presentation/utils/bmi_category_localizer.dart';
@@ -251,20 +252,16 @@ class HomeWidget2x1View extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context);
-    final cardBg = isDark ? const Color(0xFF1E2128) : const Color(0xFFFFFFFF);
-    final borderColor = isDark
-        ? const Color(0xFF2E333D)
-        : const Color(0xFFE2E4E9);
-    final textHeader = isDark
-        ? const Color(0xFFC4C7D0)
-        : const Color(0xFF44474F);
-    final primaryBlue = isDark
-        ? const Color(0xFFA8C7FA)
-        : const Color(0xFF005BDE);
-    final buttonBg = isDark ? const Color(0xFF2A3140) : const Color(0xFFE8F0FE);
-    final buttonIconColor = isDark
-        ? const Color(0xFFA8C7FA)
-        : const Color(0xFF005BDE);
+    final colorScheme = Theme.of(context).colorScheme;
+    final cardBg = colorScheme.surfaceContainerLow;
+    final borderColor = Color.alphaBlend(
+      colorScheme.outlineVariant.withValues(alpha: 0.3),
+      cardBg,
+    );
+    final textHeader = colorScheme.onSurfaceVariant;
+    final primaryBlue = colorScheme.primary;
+    final buttonBg = colorScheme.primaryContainer;
+    final buttonIconColor = colorScheme.primary;
 
     return Container(
       width: 336,
@@ -272,7 +269,7 @@ class HomeWidget2x1View extends StatelessWidget {
       padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 14),
       decoration: BoxDecoration(
         color: cardBg,
-        borderRadius: BorderRadius.circular(24),
+        borderRadius: BorderRadius.circular(16),
         border: Border.all(color: borderColor, width: 1.2),
         boxShadow: [
           BoxShadow(
@@ -367,32 +364,27 @@ class HomeWidget3x2View extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context);
-    final cardBg = isDark ? const Color(0xFF1E2128) : const Color(0xFFFFFFFF);
-    final borderColor = isDark
-        ? const Color(0xFF2E333D)
-        : const Color(0xFFE2E4E9);
-    final textHeader = isDark
-        ? const Color(0xFFC4C7D0)
-        : const Color(0xFF44474F);
-    final primaryBlue = isDark
-        ? const Color(0xFFA8C7FA)
-        : const Color(0xFF005BDE);
-    final progressBg = isDark
-        ? const Color(0xFF2E333D)
-        : const Color(0xFFE5E7EB);
+    final colorScheme = Theme.of(context).colorScheme;
+    final cardBg = colorScheme.surfaceContainerLow;
+    final borderColor = Color.alphaBlend(
+      colorScheme.outlineVariant.withValues(alpha: 0.3),
+      cardBg,
+    );
+    final textHeader = colorScheme.onSurfaceVariant;
+    final primaryBlue = colorScheme.primary;
+    final progressBg = colorScheme.surfaceContainerHighest;
 
     final isLoss = delta <= 0;
     final chipBg = isLoss
-        ? (isDark ? const Color(0xFF1B3B1E) : const Color(0xFFE8F5E9))
-        : (isDark ? const Color(0xFF3E2723) : const Color(0xFFFFEBEE));
+        ? AppFeedbackTheme.successBackgroundFor(isDark: isDark)
+        : AppFeedbackTheme.warningBackgroundFor(isDark: isDark);
     final chipTextColor = isLoss
-        ? (isDark ? const Color(0xFF81C784) : const Color(0xFF2E7D32))
-        : (isDark ? const Color(0xFFE57373) : const Color(0xFFC62828));
+        ? AppFeedbackTheme.successForegroundFor(isDark: isDark)
+        : AppFeedbackTheme.warningForegroundFor(isDark: isDark);
 
-    final bmiBg = isDark ? const Color(0xFF3E2E1E) : const Color(0xFFFFF3E0);
-    final bmiTextColor = isDark
-        ? const Color(0xFFFFB74D)
-        : const Color(0xFFEF6C00);
+    final bmiBg = bmiCategory.chipBackgroundColor(isDark: isDark);
+    final bmiTextColor = bmiCategory.chipContentColor(isDark: isDark);
+    final bmiBorderColor = bmiTextColor.withValues(alpha: 0.35);
 
     final deltaStr = isLoss
         ? '${delta.toStringAsFixed(1)} $unit'
@@ -404,7 +396,7 @@ class HomeWidget3x2View extends StatelessWidget {
       padding: const EdgeInsets.all(16),
       decoration: BoxDecoration(
         color: cardBg,
-        borderRadius: BorderRadius.circular(24),
+        borderRadius: BorderRadius.circular(16),
         border: Border.all(color: borderColor, width: 1.2),
         boxShadow: [
           BoxShadow(
@@ -466,7 +458,7 @@ class HomeWidget3x2View extends StatelessWidget {
                           ),
                           decoration: BoxDecoration(
                             color: chipBg,
-                            borderRadius: BorderRadius.circular(8),
+                            borderRadius: BorderRadius.circular(6),
                           ),
                           child: Text(
                             deltaStr,
@@ -499,6 +491,7 @@ class HomeWidget3x2View extends StatelessWidget {
                 decoration: BoxDecoration(
                   color: bmiBg,
                   borderRadius: BorderRadius.circular(12),
+                  border: Border.all(color: bmiBorderColor, width: 1),
                 ),
                 child: Column(
                   mainAxisSize: MainAxisSize.min,
@@ -545,7 +538,7 @@ class HomeWidget3x2View extends StatelessWidget {
                     style: TextStyle(
                       fontSize: 11.5,
                       fontWeight: FontWeight.w700,
-                      color: primaryBlue,
+                      color: textHeader,
                     ),
                   ),
                 ],

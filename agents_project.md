@@ -79,6 +79,14 @@ Release builds require all four signing secrets (`KEYSTORE_BASE64`, `KEYSTORE_PA
 Once all applicable steps are green and the Resource Lifecycle checklist above is verified, commit per `AGENTS.md` →
 Git & Version Control (autonomous commit is enabled for this repo, since this file exists).
 
+### Design Token Conventions
+- **Home-screen widgets:** Native Android widget resources (`android/app/src/main/res/...`) and the Flutter
+  screenshot fixtures in `integration_test/home_widgets_screenshots_test.dart` must reuse the same semantic
+  tokens as the dashboard summary card: `surfaceContainerLow` for the card, `onSurfaceVariant` for labels,
+  `primary` for weight and progress, `AppFeedbackTheme` for delta chips, and `AppBmiTheme` for the BMI badge.
+  Do not introduce a separate hardcoded widget palette; the 2x1 and 3x2 widgets are compact versions of the
+  dashboard card.
+
 ### SDK & Dependency Upgrade Notes
 - **Material UI packages:** Flutter 3.47+ splits the Material and Cupertino widget libraries into the
   `material_ui` and `cupertino_ui` packages. This project imports `package:material_ui/material_ui.dart`

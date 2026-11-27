@@ -117,18 +117,28 @@ class BalanceFullAppWidgetProvider : HomeWidgetProvider() {
                     if (bmiValue.isNotEmpty()) {
                         val bmiCategory = widgetData.getString("bmi_category", "")
                         val bmiTextColor = when (bmiCategory) {
-                            "underweight" -> if (isDark) 0xFF64B5F6.toInt() else 0xFF1565C0.toInt()
-                            "normal" -> if (isDark) 0xFF81C784.toInt() else 0xFF2E7D32.toInt()
-                            "overweight" -> if (isDark) 0xFFFFB74D.toInt() else 0xFFEF6C00.toInt()
-                            "obeseClass1" -> if (isDark) 0xFFFF8A65.toInt() else 0xFFD84315.toInt()
-                            "obeseClass2" -> if (isDark) 0xFFE57373.toInt() else 0xFFC62828.toInt()
-                            "obeseClass3" -> if (isDark) 0xFFBA68C8.toInt() else 0xFF6A1B9A.toInt()
-                            else -> if (isDark) 0xFFFFB74D.toInt() else 0xFFEF6C00.toInt()
+                            "underweight" -> if (isDark) 0xFFA8C7FA.toInt() else 0xFF0A56D1.toInt()
+                            "normal" -> if (isDark) 0xFF7CE38B.toInt() else 0xFF156F35.toInt()
+                            "overweight" -> if (isDark) 0xFFFFD56B.toInt() else 0xFF8A5200.toInt()
+                            "obeseClass1" -> if (isDark) 0xFFFFB77A.toInt() else 0xFFA84400.toInt()
+                            "obeseClass2" -> if (isDark) 0xFFF2B8B5.toInt() else 0xFFB3261E.toInt()
+                            "obeseClass3" -> if (isDark) 0xFFF0A6C2.toInt() else 0xFF7A1F45.toInt()
+                            else -> if (isDark) 0xFFFFD56B.toInt() else 0xFF8A5200.toInt()
+                        }
+                        val bmiBackgroundRes = when (bmiCategory) {
+                            "underweight" -> if (isDark) R.drawable.widget_bmi_badge_underweight_dark else R.drawable.widget_bmi_badge_underweight_light
+                            "normal" -> if (isDark) R.drawable.widget_bmi_badge_normal_dark else R.drawable.widget_bmi_badge_normal_light
+                            "overweight" -> if (isDark) R.drawable.widget_bmi_badge_overweight_dark else R.drawable.widget_bmi_badge_overweight_light
+                            "obeseClass1" -> if (isDark) R.drawable.widget_bmi_badge_obese_class1_dark else R.drawable.widget_bmi_badge_obese_class1_light
+                            "obeseClass2" -> if (isDark) R.drawable.widget_bmi_badge_obese_class2_dark else R.drawable.widget_bmi_badge_obese_class2_light
+                            "obeseClass3" -> if (isDark) R.drawable.widget_bmi_badge_obese_class3_dark else R.drawable.widget_bmi_badge_obese_class3_light
+                            else -> if (isDark) R.drawable.widget_bmi_badge_overweight_dark else R.drawable.widget_bmi_badge_overweight_light
                         }
                         setTextViewText(R.id.widget_bmi_category, bmiCategoryLabel)
                         setTextViewText(R.id.widget_bmi_value, "BMI $bmiValue")
                         setTextColor(R.id.widget_bmi_category, bmiTextColor)
                         setTextColor(R.id.widget_bmi_value, bmiTextColor)
+                        setInt(R.id.widget_bmi_container, "setBackgroundResource", bmiBackgroundRes)
                         setViewVisibility(R.id.widget_bmi_container, View.VISIBLE)
                     } else {
                         setViewVisibility(R.id.widget_bmi_container, View.GONE)
@@ -138,6 +148,13 @@ class BalanceFullAppWidgetProvider : HomeWidgetProvider() {
                         setViewVisibility(R.id.widget_goal_container, View.VISIBLE)
                         setViewVisibility(R.id.widget_space_middle, View.VISIBLE)
                         setTextViewText(R.id.widget_target_weight, "Cel: $targetWeight")
+
+                        val goalStatusColor = if (isGoalAchieved) {
+                            if (isDark) 0xFF7CE38B.toInt() else 0xFF156F35.toInt()
+                        } else {
+                            if (isDark) 0xFFC4C6D0.toInt() else 0xFF44474F.toInt()
+                        }
+                        setTextColor(R.id.widget_goal_status, goalStatusColor)
 
                         if (isGoalAchieved) {
                             val achievedLabel = if (goalStatusText.isNotEmpty()) goalStatusText else "Cel osiągnięty!"
