@@ -26,4 +26,24 @@
     <color name="widget_bmi_bg">#FFF3D6</color>
     <color name="widget_bmi_border">#598A5200</color>
     <color name="widget_bmi_fg">#8A5200</color>
+
+    <!-- BMI Badge Colors — Normal -->
+    <color name="widget_bmi_normal_bg">#E7F8ED</color>
+    <color name="widget_bmi_normal_border">#59156F35</color>
+
+    <!-- BMI Badge Colors — Underweight -->
+    <color name="widget_bmi_underweight_bg">#E8F0FE</color>
+    <color name="widget_bmi_underweight_border">#590A56D1</color>
+
+    <!-- BMI Badge Colors — Obese Class 1 -->
+    <color name="widget_bmi_obese_class1_bg">#FFE8D6</color>
+    <color name="widget_bmi_obese_class1_border">#59A84400</color>
+
+    <!-- BMI Badge Colors — Obese Class 2 -->
+    <color name="widget_bmi_obese_class2_bg">#FCE8E6</color>
+    <color name="widget_bmi_obese_class2_border">#59B3261E</color>
+
+    <!-- BMI Badge Colors — Obese Class 3 -->
+    <color name="widget_bmi_obese_class3_bg">#F6E3EC</color>
+    <color name="widget_bmi_obese_class3_border">#597A1F45</color>
 </resources>
