@@ -322,8 +322,7 @@ class BmiStatusCard extends StatelessWidget {
                 flex: 35, // 15.0 to 18.5
                 child: Container(
                   height: 8,
-                  color: AppBmiTheme.underweightForegroundFor(isDark: isDark)
-                      .withValues(alpha: 0.75),
+                  color: BmiCategory.underweight.spectrumColor(isDark: isDark),
                 ),
               ),
               const SizedBox(width: 2),
@@ -331,8 +330,7 @@ class BmiStatusCard extends StatelessWidget {
                 flex: 64, // 18.5 to 24.9
                 child: Container(
                   height: 8,
-                  color: AppBmiTheme.normalForegroundFor(isDark: isDark)
-                      .withValues(alpha: 0.75),
+                  color: BmiCategory.normal.spectrumColor(isDark: isDark),
                 ),
               ),
               const SizedBox(width: 2),
@@ -340,8 +338,7 @@ class BmiStatusCard extends StatelessWidget {
                 flex: 50, // 25.0 to 29.9
                 child: Container(
                   height: 8,
-                  color: AppBmiTheme.overweightForegroundFor(isDark: isDark)
-                      .withValues(alpha: 0.75),
+                  color: BmiCategory.overweight.spectrumColor(isDark: isDark),
                 ),
               ),
               const SizedBox(width: 2),
@@ -349,8 +346,7 @@ class BmiStatusCard extends StatelessWidget {
                 flex: 51, // 30.0 to 35.0+
                 child: Container(
                   height: 8,
-                  color: AppBmiTheme.obeseClass1ForegroundFor(isDark: isDark)
-                      .withValues(alpha: 0.75),
+                  color: BmiCategory.obeseClass1.spectrumColor(isDark: isDark),
                 ),
               ),
             ],

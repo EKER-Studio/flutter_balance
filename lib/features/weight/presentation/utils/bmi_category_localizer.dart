@@ -65,4 +65,21 @@ extension BmiCategoryX on BmiCategory {
   Color chipContentColor({required bool isDark}) {
     return baseColor(isDark: isDark);
   }
+
+  /// Returns the saturated fill used for graphical BMI spectrum segments.
+  ///
+  /// Text tokens are intentionally darker for WCAG contrast on pale chips; the
+  /// spectrum bar has no text and needs vivid, adjacent hues instead.
+  Color spectrumColor({required bool isDark}) {
+    if (isDark) return baseColor(isDark: true);
+
+    return switch (this) {
+      BmiCategory.underweight => AppBmiTheme.underweightAccentLight,
+      BmiCategory.normal => AppBmiTheme.normalAccentLight,
+      BmiCategory.overweight => AppBmiTheme.overweightAccentLight,
+      BmiCategory.obeseClass1 => AppBmiTheme.obeseClass1AccentLight,
+      BmiCategory.obeseClass2 => AppBmiTheme.obeseClass2AccentLight,
+      BmiCategory.obeseClass3 => AppBmiTheme.obeseClass3AccentLight,
+    };
+  }
 }

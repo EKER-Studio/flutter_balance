@@ -37,6 +37,13 @@ abstract final class AppBmiTheme {
   static const Color obeseClass3ForegroundLight = Color(0xFF7A1F45);
   static const Color obeseClass3ForegroundDark = Color(0xFFF0A6C2);
 
+  static const Color underweightAccentLight = Color(0xFF005BDE);
+  static const Color normalAccentLight = Color(0xFF2E9E5B);
+  static const Color overweightAccentLight = Color(0xFFC77F00);
+  static const Color obeseClass1AccentLight = Color(0xFFE56F1A);
+  static const Color obeseClass2AccentLight = Color(0xFFD93E36);
+  static const Color obeseClass3AccentLight = Color(0xFFA83F6B);
+
   static Color underweightBackgroundFor({required bool isDark}) =>
       isDark ? underweightBackgroundDark : underweightBackgroundLight;
 

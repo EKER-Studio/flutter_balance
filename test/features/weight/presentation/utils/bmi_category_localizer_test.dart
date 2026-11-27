@@ -202,6 +202,53 @@ void main() {
     });
   });
 
+  group('BmiCategoryX spectrum colors', () {
+    test('uses the dedicated light-mode accents for graphical segments', () {
+      expect(
+        BmiCategory.underweight.spectrumColor(isDark: false),
+        AppBmiTheme.underweightAccentLight,
+      );
+      expect(
+        BmiCategory.normal.spectrumColor(isDark: false),
+        AppBmiTheme.normalAccentLight,
+      );
+      expect(
+        BmiCategory.overweight.spectrumColor(isDark: false),
+        AppBmiTheme.overweightAccentLight,
+      );
+      expect(
+        BmiCategory.obeseClass1.spectrumColor(isDark: false),
+        AppBmiTheme.obeseClass1AccentLight,
+      );
+      expect(
+        BmiCategory.obeseClass2.spectrumColor(isDark: false),
+        AppBmiTheme.obeseClass2AccentLight,
+      );
+      expect(
+        BmiCategory.obeseClass3.spectrumColor(isDark: false),
+        AppBmiTheme.obeseClass3AccentLight,
+      );
+    });
+
+    test('reuses the bright foregrounds in dark mode', () {
+      for (final category in BmiCategory.values) {
+        expect(
+          category.spectrumColor(isDark: true),
+          category.baseColor(isDark: true),
+        );
+      }
+    });
+
+    test('keeps all six spectrum colors distinct in both themes', () {
+      for (final isDark in [false, true]) {
+        final colors = BmiCategory.values
+            .map((category) => category.spectrumColor(isDark: isDark))
+            .toSet();
+        expect(colors.length, BmiCategory.values.length);
+      }
+    });
+  });
+
   group('BmiCategory.fromBmi', () {
     test('classifies below 18.5 as underweight', () {
       expect(BmiCategory.fromBmi(18.49), BmiCategory.underweight);
