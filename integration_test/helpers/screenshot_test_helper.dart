@@ -50,17 +50,44 @@ class FakeWeightRepository implements WeightRepository {
   Future<void> clearAllData() async {}
 }
 
+/// Returns the local "now" anchor used by screenshot fixtures, normalized to 09:41.
+DateTime screenshotAnchorDate() {
+  final now = DateTime.now();
+  return DateTime(now.year, now.month, now.day, 9, 41);
+}
+
 List<WeightEntry> generate90MockEntries() {
   final entries = <WeightEntry>[];
   int nextId = 1;
 
+  // The dataset is anchored to 2 Sep 2026 and shifted as a whole so the newest
+  // entry always lands on today, keeping relative-time charts populated.
+  final anchor = screenshotAnchorDate();
+  final dayOffset = DateTime.utc(
+    anchor.year,
+    anchor.month,
+    anchor.day,
+  ).difference(DateTime.utc(2026, 9, 2)).inDays;
+  DateTime shifted(DateTime dateTime) => DateTime(
+    dateTime.year,
+    dateTime.month,
+    dateTime.day + dayOffset,
+    dateTime.hour,
+    dateTime.minute,
+  );
+
   void addEntry(DateTime dt, double weight, [String? note]) {
     entries.add(
-      WeightEntry(id: nextId++, weightKg: weight, dateTime: dt, note: note),
+      WeightEntry(
+        id: nextId++,
+        weightKg: weight,
+        dateTime: shifted(dt),
+        note: note,
+      ),
     );
   }
 
-  // September 2026 (Today & Yesterday)
+  // Most recent two days (today & yesterday)
   addEntry(DateTime(2026, 9, 2, 9, 41), 87.0, 'Morning check');
   addEntry(DateTime(2026, 9, 1, 9, 41), 87.2);
 

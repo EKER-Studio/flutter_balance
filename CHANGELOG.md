@@ -32,8 +32,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ### Changed
 - **CI & Build Tooling:** Pinned the Flutter SDK `3.47.1` → `3.50.0` via FVM (`.fvmrc`), and bumped the Android Gradle Plugin `8.11.1` → `9.3.1`, Kotlin `2.2.20` → `2.4.20`, and Gradle `9.1.0` → `9.5.0`.
 - **Material UI Migration:** Flutter 3.47+ deprecated `package:flutter/material.dart`, so all 211 Material imports now use `package:material_ui/material_ui.dart`; `material_ui` 1.11.1 and `cupertino_ui` 1.1.7 are direct dependencies, and the Material/Cupertino localization delegates live in `lib/l10n/localizations.dart`. Removed the temporary `deprecated_member_use: ignore` suppression from `analysis_options.yaml`.
+- **CI Gates:** Golden tests and the encrypted-persistence Android E2E suite are now local-only. The nightly emulator workflow and the golden job were removed from GitHub Actions because GitHub-hosted runners produced false failures (unbootable emulator, Linux/macOS rasterization differences).
+- **README Screenshots:** Refreshed the curated `.github/assets` gallery to match the semantic BMI colors, accessibility typography, and the latest settings copy. Screenshot fixtures now anchor their mock data to the current day so relative-time charts stay populated.
 - **WeightBloc Decomposition:** Extracted per-domain event delegates (`_CoreCrudDelegate`, `_CsvImportDelegate`, `_HealthSyncDelegate`) from the 717-line `WeightBloc`, reducing the bloc to 350 lines while keeping the public event/state API unchanged.
-- **Test Coverage Gate:** Raised the CI line-coverage threshold from 80% to 95% (generated `.g.dart` and `app_localizations` files excluded); the suite now runs 1434 tests at 96.89% line coverage.
+- **Test Coverage Gate:** Raised the CI line-coverage threshold from 80% to 95% (generated `.g.dart` and `app_localizations` files excluded); the suite now runs 1449 tests at 97.14% line coverage.
 - **Dependency Majors:** Bumped `equatable`, `firebase_core`, `firebase_crashlytics`, `firebase_analytics`, and `flutter_local_notifications` to their latest major versions.
 - **Dependency Patch/Minor Refresh:** Upgraded 37 direct and transitive packages to their latest patch/minor releases (e.g. `file_picker` 13.4.0, `go_router` 18.1.4, `fl_chart` 1.3.1); `pointycastle` remains on 3.9.x pending a coordinated major migration.
 - **Chart Rendering:** Wrapped the `fl_chart` line chart in a `RepaintBoundary` to isolate chart repaints from the surrounding dashboard.
@@ -43,6 +45,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - **Dead Code:** Removed the unused `BmiDeltaChip` and `BmiLineChart` widgets, dead navigation/period callbacks, unreachable `LicensesScreen` and `TargetWeightSheet` branches, and the unused `AppAnalytics.logStatisticsPeriodComparisonCardTapped` method.
 
 ### Fixed
+- **Accessibility & Reliability Audit:** Enforced 48dp minimum touch targets, made BMI scale labels wrap at large text scales, replaced fixed font sizes with theme typography roles, serialized notification toggles so rapid changes follow the latest user intent, revalidated Health Connect sync status at startup, and surfaced CSV temp-file cleanup failures through the structured logger.
 - **iOS Widget Principal Class:** Aligned the `BalanceWidget` WidgetKit extension principal class with `Info.plist`.
 - **Android Release Packaging:** Disabled language split in the AAB build and excluded health data from Android backups and device-to-device transfers.
 - **Data Integrity:** Rejected corrupt readings during migration and upgraded legacy encrypted payloads in place.
@@ -52,6 +55,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - **Settings:** Fixed the `LicensesScreen` `FutureBuilder` to check `hasError` before `hasData`.
 
 ### Security
+- **Release Configuration:** Release builds now require production Firebase configuration and verify that the Android, iOS, and Dart configurations target the same Firebase project.
 - **Key Separation (HKDF-SHA256):** The field cipher now derives independent AES and HMAC sub-keys from the master key using HKDF-SHA256 (RFC 5869) with distinct `info` contexts, providing defense-in-depth against cross-protocol key reuse. Payloads written with the previous raw-key scheme remain readable via a transparent fallback.
 
 ---

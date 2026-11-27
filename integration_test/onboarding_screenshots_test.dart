@@ -141,7 +141,7 @@ void main() {
                 child: StepInitialWeight(
                   unit: MeasurementUnit.metric,
                   initialWeightKg: 87.0,
-                  initialTimestamp: DateTime(2026, 9, 2, 9, 41),
+                  initialTimestamp: screenshotAnchorDate(),
                   onNext: (_, _) {},
                 ),
                 locale: locale,

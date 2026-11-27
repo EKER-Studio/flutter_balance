@@ -67,7 +67,7 @@ void main() {
                     isDark: isDark,
                     showNotificationIcon: true,
                     child: Scaffold(
-                      body: CalendarScreen(initialDate: DateTime(2026, 8, 14)),
+                      body: CalendarScreen(initialDate: screenshotAnchorDate()),
                       bottomNavigationBar: AdaptiveBottomNavigationBar(
                         selectedIndex: 1,
                         onDestinationSelected: (_) {},
@@ -102,7 +102,7 @@ void main() {
             final editEntry = WeightEntry(
               id: 26,
               weightKg: 87.0,
-              dateTime: DateTime(2026, 8, 26, 9, 41),
+              dateTime: screenshotAnchorDate(),
               note: getMockRunNote(localeCode),
             );
 
@@ -125,7 +125,7 @@ void main() {
                     child: Scaffold(
                       body: Stack(
                         children: [
-                          CalendarScreen(initialDate: DateTime(2026, 8, 26)),
+                          CalendarScreen(initialDate: screenshotAnchorDate()),
                           const ModalBarrier(
                             dismissible: false,
                             color: Colors.black54,
