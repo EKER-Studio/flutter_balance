@@ -1,4 +1,5 @@
 import 'package:flutter_test/flutter_test.dart';
+import 'package:balance/core/presentation/theme/app_bmi_theme.dart';
 import 'package:balance/features/weight/presentation/utils/bmi_category_localizer.dart';
 import 'package:balance/l10n/localizations.dart';
 import 'package:balance/l10n/app_localizations_en.dart';
@@ -52,6 +53,152 @@ void main() {
           .map((c) => c.localizedName(l10n))
           .toSet();
       expect(labels.length, BmiCategory.values.length);
+    });
+  });
+
+  group('BmiCategoryX colors', () {
+    test('maps every category to its dedicated light-mode tokens', () {
+      expect(
+        BmiCategory.underweight.chipBackgroundColor(isDark: false),
+        AppBmiTheme.underweightBackgroundLight,
+      );
+      expect(
+        BmiCategory.normal.chipBackgroundColor(isDark: false),
+        AppBmiTheme.normalBackgroundLight,
+      );
+      expect(
+        BmiCategory.overweight.chipBackgroundColor(isDark: false),
+        AppBmiTheme.overweightBackgroundLight,
+      );
+      expect(
+        BmiCategory.obeseClass1.chipBackgroundColor(isDark: false),
+        AppBmiTheme.obeseClass1BackgroundLight,
+      );
+      expect(
+        BmiCategory.obeseClass2.chipBackgroundColor(isDark: false),
+        AppBmiTheme.obeseClass2BackgroundLight,
+      );
+      expect(
+        BmiCategory.obeseClass3.chipBackgroundColor(isDark: false),
+        AppBmiTheme.obeseClass3BackgroundLight,
+      );
+      expect(
+        BmiCategory.underweight.chipContentColor(isDark: false),
+        AppBmiTheme.underweightForegroundLight,
+      );
+      expect(
+        BmiCategory.normal.chipContentColor(isDark: false),
+        AppBmiTheme.normalForegroundLight,
+      );
+      expect(
+        BmiCategory.overweight.chipContentColor(isDark: false),
+        AppBmiTheme.overweightForegroundLight,
+      );
+      expect(
+        BmiCategory.obeseClass1.chipContentColor(isDark: false),
+        AppBmiTheme.obeseClass1ForegroundLight,
+      );
+      expect(
+        BmiCategory.obeseClass2.chipContentColor(isDark: false),
+        AppBmiTheme.obeseClass2ForegroundLight,
+      );
+      expect(
+        BmiCategory.obeseClass3.chipContentColor(isDark: false),
+        AppBmiTheme.obeseClass3ForegroundLight,
+      );
+    });
+
+    test('maps every category to its dedicated dark-mode tokens', () {
+      expect(
+        BmiCategory.underweight.chipBackgroundColor(isDark: true),
+        AppBmiTheme.underweightBackgroundDark,
+      );
+      expect(
+        BmiCategory.normal.chipBackgroundColor(isDark: true),
+        AppBmiTheme.normalBackgroundDark,
+      );
+      expect(
+        BmiCategory.overweight.chipBackgroundColor(isDark: true),
+        AppBmiTheme.overweightBackgroundDark,
+      );
+      expect(
+        BmiCategory.obeseClass1.chipBackgroundColor(isDark: true),
+        AppBmiTheme.obeseClass1BackgroundDark,
+      );
+      expect(
+        BmiCategory.obeseClass2.chipBackgroundColor(isDark: true),
+        AppBmiTheme.obeseClass2BackgroundDark,
+      );
+      expect(
+        BmiCategory.obeseClass3.chipBackgroundColor(isDark: true),
+        AppBmiTheme.obeseClass3BackgroundDark,
+      );
+      expect(
+        BmiCategory.underweight.chipContentColor(isDark: true),
+        AppBmiTheme.underweightForegroundDark,
+      );
+      expect(
+        BmiCategory.normal.chipContentColor(isDark: true),
+        AppBmiTheme.normalForegroundDark,
+      );
+      expect(
+        BmiCategory.overweight.chipContentColor(isDark: true),
+        AppBmiTheme.overweightForegroundDark,
+      );
+      expect(
+        BmiCategory.obeseClass1.chipContentColor(isDark: true),
+        AppBmiTheme.obeseClass1ForegroundDark,
+      );
+      expect(
+        BmiCategory.obeseClass2.chipContentColor(isDark: true),
+        AppBmiTheme.obeseClass2ForegroundDark,
+      );
+      expect(
+        BmiCategory.obeseClass3.chipContentColor(isDark: true),
+        AppBmiTheme.obeseClass3ForegroundDark,
+      );
+    });
+
+    test('keeps all six foregrounds distinct in both themes', () {
+      for (final isDark in [false, true]) {
+        final colors = BmiCategory.values
+            .map((category) => category.chipContentColor(isDark: isDark))
+            .toSet();
+        expect(colors.length, BmiCategory.values.length);
+      }
+    });
+
+    test('keeps all six backgrounds distinct in both themes', () {
+      for (final isDark in [false, true]) {
+        final colors = BmiCategory.values
+            .map((category) => category.chipBackgroundColor(isDark: isDark))
+            .toSet();
+        expect(colors.length, BmiCategory.values.length);
+      }
+    });
+
+    test('adapts every category color to the theme brightness', () {
+      for (final category in BmiCategory.values) {
+        expect(
+          category.chipContentColor(isDark: true),
+          isNot(category.chipContentColor(isDark: false)),
+        );
+        expect(
+          category.chipBackgroundColor(isDark: true),
+          isNot(category.chipBackgroundColor(isDark: false)),
+        );
+      }
+    });
+
+    test('keeps chip content identical to the base foreground color', () {
+      for (final category in BmiCategory.values) {
+        for (final isDark in [false, true]) {
+          expect(
+            category.chipContentColor(isDark: isDark),
+            category.baseColor(isDark: isDark),
+          );
+        }
+      }
     });
   });
 

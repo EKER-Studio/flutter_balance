@@ -1,5 +1,5 @@
 import 'package:material_ui/material_ui.dart';
-import 'package:balance/core/presentation/theme/app_feedback_theme.dart';
+import 'package:balance/core/presentation/theme/app_bmi_theme.dart';
 import 'package:balance/l10n/localizations.dart';
 import 'package:balance/features/weight/domain/bmi_category.dart';
 
@@ -17,38 +17,47 @@ extension BmiCategoryX on BmiCategory {
     };
   }
 
-  /// Returns the semantic foreground color associated with this category.
+  /// Returns the category-specific foreground color for the active theme.
   Color baseColor({required bool isDark}) {
     return switch (this) {
-      BmiCategory.underweight => AppFeedbackTheme.infoForegroundFor(
+      BmiCategory.underweight => AppBmiTheme.underweightForegroundFor(
         isDark: isDark,
       ),
-      BmiCategory.normal => AppFeedbackTheme.successForegroundFor(
+      BmiCategory.normal => AppBmiTheme.normalForegroundFor(isDark: isDark),
+      BmiCategory.overweight => AppBmiTheme.overweightForegroundFor(
         isDark: isDark,
       ),
-      BmiCategory.overweight || BmiCategory.obeseClass1 =>
-        AppFeedbackTheme.warningForegroundFor(isDark: isDark),
-      BmiCategory.obeseClass2 || BmiCategory.obeseClass3 =>
-        AppFeedbackTheme.errorForegroundFor(isDark: isDark),
+      BmiCategory.obeseClass1 => AppBmiTheme.obeseClass1ForegroundFor(
+        isDark: isDark,
+      ),
+      BmiCategory.obeseClass2 => AppBmiTheme.obeseClass2ForegroundFor(
+        isDark: isDark,
+      ),
+      BmiCategory.obeseClass3 => AppBmiTheme.obeseClass3ForegroundFor(
+        isDark: isDark,
+      ),
     };
   }
 
   /// Returns the theme-aware background fill color for a category chip.
   Color chipBackgroundColor({required bool isDark}) {
     return switch (this) {
-      BmiCategory.underweight =>
-        isDark
-            ? AppFeedbackTheme.infoBackgroundDark
-            : AppFeedbackTheme.infoBackgroundLight,
-      BmiCategory.normal => AppFeedbackTheme.successBackgroundFor(
+      BmiCategory.underweight => AppBmiTheme.underweightBackgroundFor(
         isDark: isDark,
       ),
-      BmiCategory.overweight || BmiCategory.obeseClass1 =>
-        AppFeedbackTheme.warningBackgroundFor(isDark: isDark),
-      BmiCategory.obeseClass2 || BmiCategory.obeseClass3 =>
-        isDark
-            ? AppFeedbackTheme.errorBackgroundDark
-            : AppFeedbackTheme.errorBackgroundLight,
+      BmiCategory.normal => AppBmiTheme.normalBackgroundFor(isDark: isDark),
+      BmiCategory.overweight => AppBmiTheme.overweightBackgroundFor(
+        isDark: isDark,
+      ),
+      BmiCategory.obeseClass1 => AppBmiTheme.obeseClass1BackgroundFor(
+        isDark: isDark,
+      ),
+      BmiCategory.obeseClass2 => AppBmiTheme.obeseClass2BackgroundFor(
+        isDark: isDark,
+      ),
+      BmiCategory.obeseClass3 => AppBmiTheme.obeseClass3BackgroundFor(
+        isDark: isDark,
+      ),
     };
   }
 

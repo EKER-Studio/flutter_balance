@@ -1,5 +1,5 @@
 import 'package:material_ui/material_ui.dart';
-import 'package:balance/core/presentation/theme/app_feedback_theme.dart';
+import 'package:balance/core/presentation/theme/app_bmi_theme.dart';
 import 'package:balance/core/models/measurement_unit.dart';
 import 'package:balance/core/utils/analytics.dart';
 import 'package:balance/core/utils/unit_converter.dart';
@@ -256,7 +256,7 @@ class BmiStatusCard extends StatelessWidget {
                               Icon(
                                 Icons.check_circle_outline,
                                 size: 16,
-                                color: AppFeedbackTheme.successForegroundFor(
+                                color: AppBmiTheme.normalForegroundFor(
                                   isDark: isDark,
                                 ),
                               ),
@@ -322,7 +322,7 @@ class BmiStatusCard extends StatelessWidget {
                 flex: 35, // 15.0 to 18.5
                 child: Container(
                   height: 8,
-                  color: AppFeedbackTheme.infoForegroundFor(isDark: isDark)
+                  color: AppBmiTheme.underweightForegroundFor(isDark: isDark)
                       .withValues(alpha: 0.75),
                 ),
               ),
@@ -331,7 +331,7 @@ class BmiStatusCard extends StatelessWidget {
                 flex: 64, // 18.5 to 24.9
                 child: Container(
                   height: 8,
-                  color: AppFeedbackTheme.successForegroundFor(isDark: isDark)
+                  color: AppBmiTheme.normalForegroundFor(isDark: isDark)
                       .withValues(alpha: 0.75),
                 ),
               ),
@@ -340,7 +340,7 @@ class BmiStatusCard extends StatelessWidget {
                 flex: 50, // 25.0 to 29.9
                 child: Container(
                   height: 8,
-                  color: AppFeedbackTheme.warningForegroundFor(isDark: isDark)
+                  color: AppBmiTheme.overweightForegroundFor(isDark: isDark)
                       .withValues(alpha: 0.75),
                 ),
               ),
@@ -349,7 +349,7 @@ class BmiStatusCard extends StatelessWidget {
                 flex: 51, // 30.0 to 35.0+
                 child: Container(
                   height: 8,
-                  color: AppFeedbackTheme.errorForegroundFor(isDark: isDark)
+                  color: AppBmiTheme.obeseClass1ForegroundFor(isDark: isDark)
                       .withValues(alpha: 0.75),
                 ),
               ),
