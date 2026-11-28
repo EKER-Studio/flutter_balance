@@ -208,7 +208,7 @@ dart run flutter_native_splash:create
 
 ## Testing & Quality Assurance
 
-Run the comprehensive 7-phase quality and verification pipeline before freezing or pushing code:
+Run the comprehensive 8-phase quality and verification pipeline before freezing or pushing code:
 
 ```bash
 ./scripts/before_push.sh
@@ -220,10 +220,11 @@ The script automatically executes and validates:
 3. `dart run build_runner build` — Regenerates Isar and Injectable code
 4. `dart format lib test integration_test test_driver` — Formats all Dart source and test directories
 5. `flutter analyze` — Static linter verification (0 warnings/errors)
-6. `flutter test --coverage --exclude-tags "golden,screenshot"` — Automated test suite with coverage, excluding tagged visual tests
-7. `flutter build apk --debug` — Android compilation integrity check
+6. `bash scripts/check_boundaries.sh` — Enforces feature-layer import boundaries
+7. `bash scripts/coverage.sh` — Runs the test suite with coverage (excluding tagged visual tests) and enforces the coverage gate
+8. `flutter build apk --debug` — Android compilation integrity check
 
-CI enforces a **95% line-coverage gate** (`COVERAGE_MIN`) on the test suite, excluding generated `.g.dart` and `app_localizations` sources.
+Both the local pipeline and CI use `scripts/coverage.sh`, which enforces a **95% line-coverage gate** (`COVERAGE_MIN`), excluding generated `.g.dart` and `app_localizations` sources.
 
 Or execute unit/widget tests directly:
 
