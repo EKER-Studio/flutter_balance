@@ -78,6 +78,9 @@ while IFS= read -r file; do
     done < <(grep -nE '^(import|export) .*features/' "$file" || true)
 done < <(find lib/core -type f -name '*.dart')
 
+# Raw colors belong in the semantic theme tokens, not in UI code. The pattern
+# requires a non-word character (or start of line) before "Colors" so legitimate
+# AppColors.* token references are not flagged.
 while IFS= read -r file; do
     case "$file" in
         *.g.dart) continue ;;
@@ -86,7 +89,7 @@ while IFS= read -r file; do
     while IFS= read -r match; do
         report_violation "presentation contains a raw color: $file:$match"
     done < <(
-        grep -nE 'Color\(0x|Colors\.[A-Za-z]+' "$file" |
+        grep -nE 'Color\(0x|(^|[^[:alnum:]_])Colors\.[A-Za-z]+' "$file" |
             grep -v 'Colors\.transparent' || true
     )
 done < <(find lib -path '*/presentation/*' -type f -name '*.dart' \
